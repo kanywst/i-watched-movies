@@ -2,6 +2,7 @@
 title: 'ジョジョの奇妙な冒険'
 title_en: 'JoJo''s Bizarre Adventure'
 published: false
+watching: true
 tags:
   - 'Anime'
   - 'Action'
