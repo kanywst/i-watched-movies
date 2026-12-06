@@ -3,6 +3,7 @@ title: '100일의 거짓말'
 title_en: '100 Days of Deception'
 title_ja: '100日の嘘'
 published: false
+watching: true
 tags:
   - 'Thriller'
   - 'Drama'
