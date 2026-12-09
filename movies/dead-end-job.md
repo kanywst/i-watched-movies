@@ -3,6 +3,7 @@ title: '꿀알바'
 title_en: 'Dead-End Job'
 title_ja: 'クルアルバ －おいしいバイト－'
 published: false
+watching: true
 tags:
   - 'Mystery'
   - 'Thriller'
