@@ -43,7 +43,8 @@ function stateOf(m) {
   if (m.dropped) return 'Dropped partway.';
   if (m.watching) return 'Watching now.';
   if (m.seen) return 'Seen, not rated.';
-  if (!m.published) return 'On the watchlist.';
+  // Requested is shown on the watchlist only, the same rule as the app's card and modal.
+  if (!m.published) return m.requested ? `On the watchlist, requested by ${AUTHOR}.` : 'On the watchlist.';
   // A blank Point on the issue form parses to 0, which every feed here reads as unscored.
   if (!(m.point > 0)) return 'Watched, not scored.';
   return '';
