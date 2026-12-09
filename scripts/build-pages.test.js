@@ -47,6 +47,9 @@ describe('describeMovie', () => {
 
   it.each([
     [{ published: false }, 'On the watchlist.'],
+    [{ published: false, requested: true }, 'On the watchlist, requested by kanywst.'],
+    // requested is provenance and survives the watch; it is only shown on the watchlist.
+    [{ seen: true, requested: true }, 'Seen, not rated.'],
     [{ seen: true }, 'Seen, not rated.'],
     [{ watching: true }, 'Watching now.'],
     // dropped beats watching, the same precedence as partitionMovies.
@@ -55,6 +58,10 @@ describe('describeMovie', () => {
     [{ point: 0 }, 'Watched, not scored.'],
   ])('names the list instead of a score for %o', (flags, lead) => {
     expect(describeMovie(movie(flags))).toBe(`${lead} A summary.`);
+  });
+
+  it('does not mention a request once the film is rated', () => {
+    expect(describeMovie(movie({ requested: true }))).toBe('kanywst rated it 8.5/10. A summary.');
   });
 
   it('does not print a stale score carried by an unrated entry', () => {
