@@ -51,7 +51,7 @@ jobs:
       # but an automatic second attempt would double the cost of the common hard failure
       # (no credit), and a first attempt that dies *after* posting some inline comments
       # would duplicate them. Re-run the job by hand when a review is missing.
-      - uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         if: steps.key.outputs.present == 'true'
         continue-on-error: true
         with:
