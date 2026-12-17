@@ -10,7 +10,7 @@ national: 'USA'
 streaming:
   - 'Disney+'
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/82PkCE4R95KhHICUDF7G4Ly2z3l.jpg'
 release_date: '1994-06-09'
 summary: 'A bomber rigs a Los Angeles city bus to explode if its speed drops below 50 miles per hour. An LAPD SWAT officer gets on board and, with a passenger at the wheel, has to keep it moving while he works out how to save everyone.'
