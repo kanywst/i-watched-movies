@@ -9,7 +9,7 @@ national: 'UK'
 streaming:
   - 'Netflix'
   - 'U-NEXT'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/Af1izSvHbGu6JiFTVzgfKxWQOfs.jpg'
 release_date: '2023-04-28'
 summary: 'Ria Khan, a London schoolgirl training to be a stuntwoman, is sure her older sister''s charming new fiancé and his family are hiding something. With her two best friends she plans a wedding heist to stop the marriage.'
