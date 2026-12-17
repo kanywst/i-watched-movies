@@ -12,7 +12,7 @@ streaming:
   - 'Prime Video'
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/kVG8zFFYrpyYLoHChuEeOGAd6Ru.jpg'
 release_date: '2023-04-21'
 summary: 'In Afghanistan in 2018, an Afghan interpreter carries a badly wounded US Army sergeant across miles of hostile ground to safety. Back home, the sergeant learns the interpreter was never given the visa he was promised, and goes back to get him and his family out.'
