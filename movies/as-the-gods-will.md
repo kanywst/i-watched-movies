@@ -9,7 +9,7 @@ national: 'Japan'
 streaming:
   - 'Prime Video'
   - 'U-NEXT'
-checked: '2026-11'
+checked: '2026-12'
 requested: true
 cover_image: 'https://image.tmdb.org/t/p/original/3Obn9IR47fjhbtYtNrO7CBSrZ2w.jpg'
 release_date: '2014-11-15'
