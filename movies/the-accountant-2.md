@@ -3,6 +3,7 @@ title: 'The Accountant²'
 title_en: 'The Accountant 2'
 title_ja: 'ザ・コンサルタント2'
 published: false
+dropped: true
 tags:
   - 'Action'
   - 'Thriller'
