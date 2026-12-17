@@ -7,10 +7,11 @@ tags:
   - 'Thriller'
 national: 'USA'
 streaming:
+  - 'Netflix'
   - 'Prime Video'
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg'
 release_date: '2018-07-27'
 summary: 'After an operation to recover stolen plutonium goes wrong, Ethan Hunt and his team race to stop a coordinated nuclear attack, with a CIA assassin assigned to watch their every move. The direct sequel to Rogue Nation.'
