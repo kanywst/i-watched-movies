@@ -2,6 +2,7 @@
 title: 'The Naked Gun'
 title_ja: '裸の銃を持つ男'
 published: false
+dropped: true
 tags:
   - 'Comedy'
   - 'Crime'
