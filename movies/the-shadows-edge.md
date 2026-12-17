@@ -10,7 +10,7 @@ tags:
 national: 'China'
 streaming:
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/cHKo3m8N1fwvEy2ZEr0xGmmMODV.jpg'
 release_date: '2025-08-16'
 summary: 'After a gang of thieves outwits the Macau police''s surveillance system, a retired surveillance expert is brought back to train a young team of trackers and hunt the gang''s mastermind, a man who has evaded capture for twenty years.'
