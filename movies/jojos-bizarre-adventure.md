@@ -18,14 +18,19 @@ cover_image: 'https://image.tmdb.org/t/p/original/okoCuLlbLBUwj4BBWYat3XErP75.jp
 release_date: '2012-10-06'
 seasons:
   - season: 1
+    point: 7.1
     status: 'watched'
   - season: 2
+    point: 7.1
     status: 'watched'
   - season: 3
+    point: 7.7
     status: 'watched'
   - season: 4
+    point: 7.5
     status: 'watched'
   - season: 5
+    point: 7.8
     status: 'watched'
   - season: 7
     status: 'watching'
