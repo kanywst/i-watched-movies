@@ -9,7 +9,7 @@ national: 'USA'
 streaming:
   - 'Prime Video'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 15
 cover_image: 'https://image.tmdb.org/t/p/original/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg'
 release_date: '2025-08-08'
