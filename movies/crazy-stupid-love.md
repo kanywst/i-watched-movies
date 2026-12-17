@@ -3,6 +3,7 @@ title: 'Crazy, Stupid, Love.'
 title_en: 'Crazy, Stupid, Love.'
 title_ja: 'ラブ・アゲイン'
 published: false
+seen: true
 tags:
   - 'Comedy'
   - 'Drama'
