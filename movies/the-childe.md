@@ -12,7 +12,7 @@ streaming:
   - 'Prime Video'
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/pGDT06SpSbhDXlwnEMinKZblmtj.jpg'
 release_date: '2023-06-21'
 summary: 'Marco, a half-Korean, half-Filipino boxer fighting illegal matches in Manila to pay for his sick mother''s care, is told he is the son of a wealthy Korean chairman and flown to Seoul. From the moment he lands, a smiling, relentless stranger and several other parties are after him.'
