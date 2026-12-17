@@ -12,7 +12,7 @@ streaming:
   - 'Prime Video'
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/hngKHgBHRD5nbTx92zatBC6eMSP.jpg'
 release_date: '2020-08-05'
 summary: 'Hitman In-nam finishes his last job, only to learn that a girl tied to his past has been kidnapped in Bangkok. As he goes after her, Ray, a ruthless killer avenging his brother, comes after him.'
