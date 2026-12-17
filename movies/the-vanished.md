@@ -3,6 +3,7 @@ title: '사라진 밤'
 title_en: 'The Vanished'
 title_ja: '死体が消えた夜'
 published: false
+watching: true
 tags:
   - 'Mystery'
   - 'Thriller'
@@ -11,7 +12,6 @@ national: 'Korea'
 streaming:
   - 'Prime Video'
 checked: '2026-12'
-recommend_rank: 26
 cover_image: 'https://image.tmdb.org/t/p/original/lTo5AEHuZwTjrn9Sk5quioEP7FS.jpg'
 release_date: '2018-03-07'
 summary: 'The body of Seol-hee, a wealthy company chairwoman who has just died, disappears from the morgue, and a detective starts investigating.'
