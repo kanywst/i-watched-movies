@@ -12,7 +12,7 @@ streaming:
   - 'Prime Video'
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 14
 cover_image: 'https://image.tmdb.org/t/p/original/rCs6Jbyfs7HDNEmLwGXK32vlsXG.jpg'
 release_date: '2024-08-23'
