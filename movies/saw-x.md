@@ -2,6 +2,7 @@
 title: 'Saw X'
 title_ja: 'ソウX'
 published: false
+dropped: true
 tags:
   - 'Horror'
   - 'Thriller'
