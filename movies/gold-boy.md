@@ -10,7 +10,7 @@ national: 'Japan'
 streaming:
   - 'Netflix'
   - 'U-NEXT'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 37
 cover_image: 'https://image.tmdb.org/t/p/original/wkltWB4TSgfd66aJzkggyucLwyy.jpg'
 release_date: '2024-03-08'
