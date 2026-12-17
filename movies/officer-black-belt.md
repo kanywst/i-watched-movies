@@ -9,7 +9,7 @@ tags:
 national: 'Korea'
 streaming:
   - 'Netflix'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/pWOiCearczq7zmWo4ASbUIF6HYS.jpg'
 release_date: '2024-09-13'
 summary: 'Jung-do, a carefree young man with black belts in taekwondo, kendo and judo, is recruited as a martial arts officer who works with probation officers to monitor released offenders wearing electronic ankle tags.'
