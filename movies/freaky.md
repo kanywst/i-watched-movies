@@ -9,7 +9,7 @@ national: 'USA'
 streaming:
   - 'Prime Video'
   - 'U-NEXT'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 30
 cover_image: 'https://image.tmdb.org/t/p/original/8xC6QSyxrpm0D5A6iyHNemEWBVe.jpg'
 release_date: '2020-11-13'
