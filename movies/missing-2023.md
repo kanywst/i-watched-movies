@@ -10,7 +10,7 @@ national: 'USA'
 streaming:
   - 'Prime Video'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/wEOUYSU5Uf8J7152PT6jdb5233Y.jpg'
 release_date: '2023-01-20'
 summary: 'When her mother disappears on a trip to Colombia with her new boyfriend, 18-year-old June searches for her from Los Angeles, using nothing but the apps and accounts on her laptop and phone. A standalone story set in the same screen-life format as Searching.'
