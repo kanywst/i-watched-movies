@@ -8,7 +8,7 @@ tags:
 national: 'USA'
 streaming:
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg'
 release_date: '2026-03-20'
 summary: 'Science teacher Ryland Grace wakes up alone on a spacecraft light-years from Earth with no memory of how he got there. Piece by piece he works out that he is on a last-ditch mission to stop a microorganism that is dimming the Sun. Based on Andy Weir''s novel.'
