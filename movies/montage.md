@@ -3,6 +3,7 @@ title: '몽타주'
 title_en: 'Montage'
 title_ja: '悪魔は誰だ'
 published: false
+dropped: true
 tags:
   - 'Mystery'
   - 'Thriller'
@@ -12,7 +13,6 @@ streaming:
   - 'Prime Video'
   - 'Hulu'
 checked: '2026-11'
-recommend_rank: 21
 cover_image: 'https://image.tmdb.org/t/p/original/vEgquyjTJXuhYpacJIivoOmDUcs.jpg'
 release_date: '2013-05-16'
 summary: 'Fifteen years after her daughter was kidnapped and killed despite the ransom being paid, and days before the case expires, a mother learns that a new kidnapping has happened in exactly the same way. She and the detective who failed her set out to catch the killer.'
