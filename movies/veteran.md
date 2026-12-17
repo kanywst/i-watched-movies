@@ -11,7 +11,7 @@ national: 'Korea'
 streaming:
   - 'Prime Video'
   - 'U-NEXT'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 48
 cover_image: 'https://image.tmdb.org/t/p/original/59KtPlcr2GQIudEA6B5KNY5NnBf.jpg'
 release_date: '2015-08-05'
