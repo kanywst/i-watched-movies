@@ -10,7 +10,7 @@ tags:
 national: 'Korea'
 streaming:
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 26
 cover_image: 'https://image.tmdb.org/t/p/original/lTo5AEHuZwTjrn9Sk5quioEP7FS.jpg'
 release_date: '2018-03-07'
