@@ -10,7 +10,7 @@ national: 'USA'
 streaming:
   - 'Disney+'
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/2uSWRTtCG336nuBiG8jOTEUKSy8.jpg'
 release_date: '2024-08-16'
 summary: 'A group of young colonists desperate to leave their mining planet board a derelict space station to salvage its cryo-pods, and run into the most terrifying life form in the universe. Set between Alien and Aliens, and works without them.'
