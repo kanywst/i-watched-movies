@@ -2,6 +2,7 @@
 title: 'ドールハウス'
 title_en: 'Dollhouse'
 published: false
+dropped: true
 tags:
   - 'Horror'
   - 'Mystery'
@@ -9,7 +10,6 @@ national: 'Japan'
 streaming:
   - 'Prime Video'
 checked: '2026-11'
-recommend_rank: 40
 cover_image: 'https://image.tmdb.org/t/p/original/gBCT1BbU5i0p9yj4M12Vvd2rVM2.jpg'
 release_date: '2025-06-13'
 summary: 'After losing their five year old daughter, a grieving mother finds comfort in an old doll from an antique market that looks just like her. When a new daughter is born, the doll is set aside, and strange things begin to happen.'
