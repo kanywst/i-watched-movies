@@ -11,7 +11,7 @@ streaming:
   - 'Netflix'
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 12
 cover_image: 'https://image.tmdb.org/t/p/original/nT97ifVT2J1yMQmeq20Qblg61T.jpg'
 release_date: '2006-10-05'
