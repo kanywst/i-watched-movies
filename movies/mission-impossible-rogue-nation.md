@@ -7,10 +7,11 @@ tags:
   - 'Thriller'
 national: 'USA'
 streaming:
+  - 'Netflix'
   - 'Prime Video'
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/mXwC63mlpijqllhoeGnKBGgPtBa.jpg'
 release_date: '2015-07-31'
 summary: 'With the IMF shut down and the CIA hunting him, Ethan Hunt goes rogue to prove that the Syndicate, a secret network of former agents, really exists, and keeps crossing paths with Ilsa Faust, a British agent whose loyalties are unclear. A good place to start the series.'
