@@ -8,7 +8,7 @@ tags:
 national: 'India'
 streaming:
   - 'Netflix'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 16
 cover_image: 'https://image.tmdb.org/t/p/original/s0m4TM1XRAftQStgKpw024RvkJo.jpg'
 release_date: '2024-06-14'
