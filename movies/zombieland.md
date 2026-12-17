@@ -9,7 +9,7 @@ national: 'USA'
 streaming:
   - 'Prime Video'
   - 'U-NEXT'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/dUkAmAyPVqubSBNRjRqCgHggZcK.jpg'
 release_date: '2009-10-02'
 summary: 'In an America overrun by zombies, a neurotic college student who has survived by sticking to a strict list of rules teams up with a Twinkie-hunting zombie killer and two con-artist sisters on a road trip west.'
