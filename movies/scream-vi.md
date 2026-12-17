@@ -9,7 +9,7 @@ tags:
 national: 'USA'
 streaming:
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 10
 cover_image: 'https://image.tmdb.org/t/p/original/wDWwtvkRRlgTiUr6TyLSMX8FCuZ.jpg'
 release_date: '2023-03-10'
