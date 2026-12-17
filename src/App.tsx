@@ -359,9 +359,13 @@ const App: React.FC = () => {
             />
           </a>
           {/* The one coloured word on the page. */}
+          {/* A plain link to the bare page, not a state reset: a full load lands on the
+              default view with no query, and middle-click / copy link work as on any site. */}
           <h1 className="font-wordmark font-extrabold leading-[1.15] sm:leading-none tracking-[-0.025em] text-[22px] sm:text-[32px] md:text-[38px] text-stone-50">
-            The Movies{' '}
-            <span style={{ color: 'var(--accent-a)' }}>{CONFIG.USER_NAME}</span> Watched
+            <a href="./" className="transition-opacity hover:opacity-85">
+              The Movies{' '}
+              <span style={{ color: 'var(--accent-a)' }}>{CONFIG.USER_NAME}</span> Watched
+            </a>
           </h1>
 
           <dl className="flex flex-wrap items-baseline gap-x-5 gap-y-1 sm:gap-x-6">
