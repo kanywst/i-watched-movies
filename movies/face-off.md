@@ -10,7 +10,7 @@ national: 'USA'
 streaming:
   - 'Disney+'
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/69Xzn8UdPbVnmqSChKz2RTpoNfB.jpg'
 release_date: '1997-06-27'
 summary: 'To find a bomb hidden somewhere in Los Angeles, an FBI agent has his face surgically swapped with that of the comatose terrorist who killed his son. Then the terrorist wakes up and takes the agent''s face and life.'
