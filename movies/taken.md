@@ -9,7 +9,7 @@ national: 'France'
 streaming:
   - 'Disney+'
   - 'Prime Video'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/ognkaUSNgJe1a2pjB4UNdzEo5jT.jpg'
 release_date: '2008-02-27'
 summary: 'Bryan Mills, a retired government operative, has about 96 hours to find his teenage daughter after she is kidnapped by human traffickers on a trip to Paris.'
