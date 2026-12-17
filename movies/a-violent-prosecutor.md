@@ -11,7 +11,7 @@ national: 'Korea'
 streaming:
   - 'Prime Video'
   - 'Hulu'
-checked: '2026-11'
+checked: '2026-12'
 recommend_rank: 8
 cover_image: 'https://image.tmdb.org/t/p/original/pA4MoUac4jlCbASIvkzB0YZ2RWu.jpg'
 release_date: '2016-02-03'
