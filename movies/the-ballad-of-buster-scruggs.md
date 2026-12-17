@@ -2,6 +2,7 @@
 title: 'The Ballad of Buster Scruggs'
 title_ja: 'バスターのバラード'
 published: false
+watching: true
 tags:
   - 'Black-Comedy'
   - 'Drama'
