@@ -2,6 +2,7 @@
 title: '見えない目撃者'
 title_en: 'The Witness'
 published: false
+dropped: true
 tags:
   - 'Crime'
   - 'Thriller'
