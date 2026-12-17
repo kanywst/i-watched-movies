@@ -2,6 +2,7 @@
 title: 'Casino Royale'
 title_ja: '007／カジノ・ロワイヤル'
 published: false
+watching: true
 tags:
   - 'Action'
   - 'Thriller'
