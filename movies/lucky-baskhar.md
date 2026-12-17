@@ -8,7 +8,7 @@ tags:
 national: 'India'
 streaming:
   - 'Netflix'
-checked: '2026-11'
+checked: '2026-12'
 cover_image: 'https://image.tmdb.org/t/p/original/a47JQFl9L7VDa79tEvnTOJe0rPa.jpg'
 release_date: '2024-10-31'
 summary: 'Bombay, 1989. Baskhar Kumar, a bank cashier drowning in debt and passed over for promotion, gets drawn into a money laundering scheme and starts playing the system for himself.'
