@@ -2,6 +2,7 @@
 title: '国民クイズ'
 title_en: 'Quiztopia'
 published: false
+watching: true
 tags:
   - 'Series'
   - 'Dystopian'
