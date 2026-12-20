@@ -2,6 +2,7 @@
 title: 'Obliterated'
 title_ja: '絶体絶命スクワッド'
 published: false
+watching: true
 tags:
   - 'Action'
   - 'Comedy'
