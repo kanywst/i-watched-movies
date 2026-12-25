@@ -26,6 +26,13 @@ export function sortMovies(
       return sorted.sort((a, b) => dateValue(b.added ?? '') - dateValue(a.added ?? ''));
     case 'added_asc':
       return sorted.sort((a, b) => dateValue(a.added ?? '') - dateValue(b.added ?? ''));
+    // Everything dropped before the date was recorded ties at 0, so `added` orders that tail.
+    case 'dropped_desc':
+      return sorted.sort(
+        (a, b) =>
+          dateValue(b.dropped_at ?? '') - dateValue(a.dropped_at ?? '') ||
+          dateValue(b.added ?? '') - dateValue(a.added ?? ''),
+      );
     case 'release_date_desc':
       return sorted.sort((a, b) => dateValue(b.release_date) - dateValue(a.release_date));
     case 'release_date_asc':

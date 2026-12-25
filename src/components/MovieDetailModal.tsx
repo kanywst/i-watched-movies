@@ -10,6 +10,7 @@ import { RATED_POINTS } from '../collections';
 import { bandOf, countRatedBelow, type ScoreBand } from '../scoreBand';
 import { tmdbResize, tmdbSrcSet } from '../tmdbImage';
 import { alternateTitles } from '../titles';
+import { DROP_REASON_LABEL, daysToExpiry, expiryLabel } from '../expiry';
 
 /**
  * The score numeral, by where it stands in the diary (src/scoreBand.ts). Only one film is
@@ -140,6 +141,13 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
   const releasedLabel = movie.release_date ? formatDate(movie.release_date) : null;
   const watchedLabel = movie.watch_date ? formatDate(movie.watch_date) : null;
   const seasons = movie.seasons ?? [];
+  const daysLeft = daysToExpiry(movie, new Date());
+  const droppedLabel = [
+    movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].detail : null,
+    movie.dropped_at ? formatDate(movie.dropped_at) : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   // Per movie, not per site, and the fallback runs both ways: the two fields are
   // independently optional in `Movie`, so whichever one an entry has is what gets shown
@@ -297,6 +305,18 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
                 <div className="flex items-baseline gap-1.5">
                   <dt>Watched</dt>
                   <dd className="tabular-nums text-stone-700 dark:text-stone-300">{watchedLabel}</dd>
+                </div>
+              )}
+              {daysLeft !== null && (
+                <div className="flex items-baseline gap-1.5">
+                  <dt>Watchlist</dt>
+                  <dd className="tabular-nums text-stone-700 dark:text-stone-300">{expiryLabel(daysLeft)}</dd>
+                </div>
+              )}
+              {droppedLabel && (
+                <div className="flex items-baseline gap-1.5">
+                  <dt>Dropped</dt>
+                  <dd className="tabular-nums text-stone-700 dark:text-stone-300">{droppedLabel}</dd>
                 </div>
               )}
             </dl>

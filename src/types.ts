@@ -11,6 +11,9 @@ export interface Season {
   watch_date: string | null;
 }
 
+/** Why an entry was dropped. See DROP_REASON_LABEL in src/expiry.ts. */
+export type DropReason = 'expired' | 'quit' | 'cut' | 'unavailable';
+
 export interface Movie {
   id: string;
   // `title` is the original-language title (기생충, 無間道, Les Traducteurs), so these two
@@ -27,6 +30,13 @@ export interface Movie {
   // Started and given up on, never finished. Wins over every other flag, so an entry that
   // was watched partway and abandoned leaves whatever tab it was in and carries no score.
   dropped?: boolean;
+  // Why and when it was dropped. Both blank on everything dropped before 2026-12-26, when the
+  // reason was not recorded; `expired` is the one the daily workflow writes by itself.
+  drop_reason?: DropReason | '';
+  dropped_at?: string | null;
+  // Watchlist-only: when the entry moves to Dropped unwatched. Computed at build time by
+  // scripts/watchlist-expiry.js, never stored. Null off the watchlist.
+  expires_at?: string | null;
   tags: string[];
   national?: string;
   cover_image: string;
@@ -83,6 +93,7 @@ export type SortKey =
   | 'watch_date_asc'
   | 'added_desc'
   | 'added_asc'
+  | 'dropped_desc'
   | 'release_date_desc'
   | 'release_date_asc'
   | 'point_desc'

@@ -161,8 +161,26 @@ body:
     id: requested
     attributes:
       label: Requested
-      description: 'yes when I asked for this one myself (marked on the watchlist card, and a refresh keeps it). Leave empty to keep the current mark, no to remove it.'
+      description: 'yes when I asked for this one myself (marked on the watchlist card, and a refresh keeps it; it still expires unwatched). Leave empty to keep the current mark, no to remove it.'
       placeholder: 'yes'
+
+  - type: input
+    id: snooze_until
+    attributes:
+      label: Snooze until
+      description: 'Watchlist only, YYYY-MM-DD. An entry left unwatched for 60 days moves to Dropped by itself; this holds it until the date given.'
+      placeholder: '2027-03-01'
+
+  - type: dropdown
+    id: drop_reason
+    attributes:
+      label: Drop reason
+      description: 'Dropped only. quit = started and gave up, cut = taken off the watchlist unwatched, unavailable = left streaming, expired = sat unwatched too long (set automatically).'
+      options:
+        - quit
+        - cut
+        - unavailable
+        - expired
 
   - type: input
     id: cover_image

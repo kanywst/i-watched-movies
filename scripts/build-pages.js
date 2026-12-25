@@ -38,9 +38,16 @@ export const ogImage = (url) => {
 
 const year = (iso) => (/^\d{4}/.exec(iso || '') || [''])[0];
 
+const DROPPED_STATE = {
+  expired: 'Expired from the watchlist, never watched.',
+  quit: 'Dropped partway.',
+  cut: 'Cut from the watchlist.',
+  unavailable: 'Dropped, no longer streaming.',
+};
+
 /** Which list the entry sits in, mirroring partitionMovies' precedence. */
 function stateOf(m) {
-  if (m.dropped) return 'Dropped partway.';
+  if (m.dropped) return DROPPED_STATE[m.drop_reason] || 'Dropped.';
   if (m.watching) return 'Watching now.';
   if (m.seen) return 'Seen, not rated.';
   // Requested is shown on the watchlist only, the same rule as the app's card and modal.

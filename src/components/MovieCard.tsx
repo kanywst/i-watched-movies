@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image as ImageIcon, Medal, Award, Crown, Sparkles, Heart } from 'lucide-react';
+import { Image as ImageIcon, Medal, Award, Crown, Sparkles, Heart, Hourglass } from 'lucide-react';
 import { Movie } from '../types';
 import { clsx } from 'clsx';
 import { COUNTRY_FLAGS } from '../constants';
@@ -8,6 +8,7 @@ import { isWatched, isWatchlist } from '../partition';
 import { RATED_POINTS } from '../collections';
 import { bandOf, type ScoreBand } from '../scoreBand';
 import { cardSeasonScore } from '../seasons';
+import { DROP_REASON_LABEL, daysToExpiry, expiryLabel } from '../expiry';
 import { tmdbResize, tmdbSrcSet } from '../tmdbImage';
 
 // The grid is 2 / 3 / 4 / 5 columns inside a max-w-7xl container, so a card is about
@@ -94,6 +95,11 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
   // Watchlist only: the mark separates what I asked for from what a recommendation pass put
   // there. The field itself outlives the watchlist (it is provenance), the mark does not.
   const requested = Boolean(movie.requested) && isWatchlist(movie);
+  const daysLeft = daysToExpiry(movie, new Date());
+  // One slot for both ends of the clock: the countdown on the watchlist, then the reason on
+  // Dropped. An entry dropped before reasons were recorded has none and shows nothing.
+  const dropBadge = movie.dropped && movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].badge : null;
+  const clockLabel = daysLeft !== null ? expiryLabel(daysLeft) : dropBadge;
   const chip = hasScore ? SCORE_CHIP[bandOf(RATED_POINTS, movie.point)] : null;
   // The fallback for a series watched partway, which has no entry score at all. Only one
   // season reaches the card; see src/seasons.ts for which and why.
@@ -130,7 +136,7 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
       }}
       role="button"
       tabIndex={0}
-      aria-label={`${rank ? `Number ${rank}, ` : pick ? `Pick ${pick}, ` : ''}${movie.title}${requested ? ', requested' : ''}${
+      aria-label={`${rank ? `Number ${rank}, ` : pick ? `Pick ${pick}, ` : ''}${movie.title}${requested ? ', requested' : ''}${clockLabel ? `, ${clockLabel}` : ''}${
         hasScore
           ? `, rated ${movie.point} out of 10`
           : seasonChip
@@ -223,6 +229,17 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
           >
             <Sparkles className="w-2.5 h-2.5 text-white" />
             <span className="text-[10px] font-semibold text-white tracking-wide">NEW</span>
+          </div>
+        )}
+
+        {/* Bottom left, which only a Watched card's NEW badge also uses. Same black/65 and white
+            as the numeral chips above, for the same worst case of a pure-white poster. */}
+        {clockLabel && (
+          <div className="absolute bottom-2 left-2 z-40 flex items-center gap-1 rounded-full px-2 py-1 bg-black/65 text-white text-[11px] font-semibold tabular-nums leading-none border border-white/10 backdrop-blur-md">
+            {(daysLeft !== null || movie.drop_reason === 'expired') && (
+              <Hourglass className="w-3 h-3" strokeWidth={2.5} aria-hidden="true" />
+            )}
+            {clockLabel}
           </div>
         )}
 

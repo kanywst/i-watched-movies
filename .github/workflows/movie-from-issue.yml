@@ -91,8 +91,8 @@ jobs:
       # 2026-09-23 the loser opened a second PR adding the same file with a different
       # `added` stamp, failed five merge attempts, and marked an issue failed whose entry
       # had already landed. Re-read main right before committing and stand down if it
-      # already carries this content. `added` is ignored in the comparison because each run
-      # stamps its own; the one already on main is the one to keep.
+      # already carries this content. The machine-set stamps are ignored in the comparison because each
+      # run writes its own; the one already on main is the one to keep.
       - name: Check whether main already has this entry
         if: steps.changes.outputs.changed == 'true'
         id: landed
@@ -101,8 +101,8 @@ jobs:
         run: |
           git fetch --quiet origin main
           if git cat-file -e "origin/main:$PATH_FILE" 2>/dev/null; then
-            git show "origin/main:$PATH_FILE" | grep -v '^added:' > "$RUNNER_TEMP/on-main.md"
-            grep -v '^added:' "$PATH_FILE" > "$RUNNER_TEMP/built.md"
+            git show "origin/main:$PATH_FILE" | grep -vE '^(added|dropped_at|listed_at):' > "$RUNNER_TEMP/on-main.md"
+            grep -vE '^(added|dropped_at|listed_at):' "$PATH_FILE" > "$RUNNER_TEMP/built.md"
           fi
           if [ -f "$RUNNER_TEMP/on-main.md" ] && cmp -s "$RUNNER_TEMP/on-main.md" "$RUNNER_TEMP/built.md"; then
             echo "landed=true" >> "$GITHUB_OUTPUT"

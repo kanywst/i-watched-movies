@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { isWatchlist, normalizeDropReason } from './watchlist-expiry.js';
 
 const NO_RESPONSE = '_No response_';
 const MOVIES_DIR = 'movies';
@@ -217,6 +218,10 @@ export function buildMovie(sections, { issueNumber, now = new Date() } = {}) {
     checked: parseMonth(sections['Availability checked']),
     recommend_rank: parseRank(sections['Recommend rank']),
     requested: parseRequested(sections['Requested']),
+    drop_reason: dropped ? normalizeDropReason(sections['Drop reason']) : '',
+    dropped_at: dropped ? now.toISOString() : '',
+    listed_at: '',
+    snooze_until: parseDate(sections['Snooze until']),
     summary: (sections['Summary'] || '').trim(),
     summary_ja: (sections['Summary (JA)'] || '').trim(),
     impression: (sections['Impression'] || '').trim(),
@@ -299,6 +304,10 @@ export function readExisting(filePath) {
     checked: existingMonth(data.checked),
     recommend_rank: parseRank(data.recommend_rank) || null,
     requested: parseRequested(data.requested) === true,
+    drop_reason: normalizeDropReason(data.drop_reason),
+    dropped_at: existingStamp(data.dropped_at),
+    listed_at: existingStamp(data.listed_at),
+    snooze_until: existingDate(data.snooze_until),
     summary: (data.summary ?? '').toString().trim(),
     summary_ja: (data.summary_ja ?? '').toString().trim(),
     impression: (data.impression ?? '').toString().trim(),
@@ -350,6 +359,7 @@ export function mergeMovie(existing, incoming) {
     // Provenance, so it outlives the watchlist: unlike the rank it is not dropped when the
     // entry moves on. Empty keeps the stored mark, and only an explicit no removes it.
     requested: incoming.requested ?? Boolean(existing.requested),
+    ...mergeClock(existing, incoming),
     summary: incoming.summary || existing.summary,
     summary_ja: incoming.summary_ja || existing.summary_ja,
     impression: incoming.impression || existing.impression,
@@ -361,14 +371,31 @@ export function mergeMovie(existing, incoming) {
   };
 }
 
+// The dates behind scripts/watchlist-expiry.js. An entry already dropped keeps the date it was
+// first dropped on (blank if that predates the field), so fixing its poster does not redate it.
+// One coming back to the watchlist starts a new clock in `listed_at`; `added` cannot carry it,
+// because it keeps the day the entry first landed. Any other re-file (a streaming recheck, a
+// rank) leaves the clock running, and only a snooze pushes it back.
+function mergeClock(existing, incoming) {
+  const listed = isWatchlist(incoming);
+  const returning = listed && !isWatchlist(existing);
+  let dropped_at = '';
+  if (incoming.dropped) dropped_at = existing.dropped ? existing.dropped_at || '' : incoming.dropped_at;
+  return {
+    drop_reason: incoming.dropped
+      ? incoming.drop_reason || (existing.dropped && existing.drop_reason) || ''
+      : '',
+    dropped_at,
+    listed_at: returning ? incoming.added : existing.listed_at || '',
+    snooze_until: listed ? incoming.snooze_until || (!returning && existing.snooze_until) || '' : '',
+  };
+}
+
 // A rank orders the watchlist only, so an entry that leaves it (logged as Watched, Seen, In
 // Progress or Dropped) sheds its rank rather than carrying a stale one back if it is ever
-// re-queued. Otherwise an empty field keeps the stored rank, and 0 clears it. The
-// watchlist test is restated in normalizeRank (parse-movie.js) and isWatchlist
-// (src/partition.ts); a new state touches all three.
+// re-queued. Otherwise an empty field keeps the stored rank, and 0 clears it.
 function mergeRank(existing, incoming) {
-  const onWatchlist = !incoming.published && !incoming.seen && !incoming.watching && !incoming.dropped;
-  if (!onWatchlist) return null;
+  if (!isWatchlist(incoming)) return null;
   if (incoming.recommend_rank === 0) return null;
   return incoming.recommend_rank ?? existing.recommend_rank ?? null;
 }
@@ -386,6 +413,8 @@ export function formatFile(movie) {
   if (movie.seen) lines.push('seen: true');
   if (movie.watching) lines.push('watching: true');
   if (movie.dropped) lines.push('dropped: true');
+  if (movie.drop_reason) lines.push(`drop_reason: ${quote(movie.drop_reason)}`);
+  if (movie.dropped_at) lines.push(`dropped_at: ${quote(movie.dropped_at)}`);
   if (movie.tags.length) {
     lines.push('tags:');
     for (const t of movie.tags) lines.push(`  - ${quote(t)}`);
@@ -398,6 +427,8 @@ export function formatFile(movie) {
   if (movie.checked) lines.push(`checked: ${quote(movie.checked)}`);
   if (movie.recommend_rank) lines.push(`recommend_rank: ${movie.recommend_rank}`);
   if (movie.requested) lines.push('requested: true');
+  if (movie.snooze_until) lines.push(`snooze_until: ${quote(movie.snooze_until)}`);
+  if (movie.listed_at) lines.push(`listed_at: ${quote(movie.listed_at)}`);
   if (movie.cover_image) lines.push(`cover_image: ${quote(movie.cover_image)}`);
   if (movie.release_date) lines.push(`release_date: ${quote(movie.release_date)}`);
   if (movie.watch_date) lines.push(`watch_date: ${quote(movie.watch_date)}`);

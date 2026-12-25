@@ -1,4 +1,5 @@
 import matter from 'gray-matter';
+import { isWatchlist, normalizeDropReason, watchlistExpiry } from './watchlist-expiry.js';
 
 function normalizePoint(value) {
   if (value === undefined || value === null || value === '') return 0;
@@ -70,9 +71,7 @@ function normalizeSeasonPoint(value) {
 
 // The watchlist's hand-set order (1 = watch next). Anything that is not a positive integer
 // reads as unranked, and so does a rank left on an entry that is no longer on the
-// watchlist, so the field can never reorder a list it does not belong to. The watchlist
-// test is restated here, in mergeRank (build-movie-from-issue.js) and in isWatchlist
-// (src/partition.ts); scripts cannot import from src, so a new state touches all three.
+// watchlist, so the field can never reorder a list it does not belong to.
 function normalizeRank(value, onWatchlist) {
   if (!onWatchlist) return null;
   const n = Number(value);
@@ -82,7 +81,7 @@ function normalizeRank(value, onWatchlist) {
 export function parseMovie(fileContent, id) {
   const { data, content } = matter(fileContent);
 
-  return {
+  const movie = {
     id,
     title: data.title || 'Untitled',
     title_en: data.title_en || '',
@@ -91,6 +90,8 @@ export function parseMovie(fileContent, id) {
     seen: data.seen ?? false,
     watching: data.watching ?? false,
     dropped: data.dropped ?? false,
+    drop_reason: data.dropped ? normalizeDropReason(data.drop_reason) : '',
+    dropped_at: data.dropped && data.dropped_at ? new Date(data.dropped_at).toISOString() : null,
     tags: data.tags || [],
     national: data.national || null,
     cover_image: data.cover_image || '',
@@ -105,11 +106,19 @@ export function parseMovie(fileContent, id) {
     checked: normalizeChecked(data.checked),
     recommend_rank: normalizeRank(
       data.recommend_rank,
-      !(data.published ?? true) && !data.seen && !data.watching && !data.dropped,
+      isWatchlist({ ...data, published: data.published ?? true }),
     ),
     requested: data.requested === true,
     added: data.added ? new Date(data.added).toISOString() : null,
     content,
+  };
+  return {
+    ...movie,
+    expires_at: watchlistExpiry({
+      ...movie,
+      listed_at: data.listed_at,
+      snooze_until: data.snooze_until,
+    }),
   };
 }
 
