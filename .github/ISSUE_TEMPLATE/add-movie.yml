@@ -161,14 +161,14 @@ body:
     id: requested
     attributes:
       label: Requested
-      description: 'yes when I asked for this one myself (marked on the watchlist card, and a refresh keeps it). Leave empty to keep the current mark, no to remove it.'
+      description: 'yes when I asked for this one myself (marked on the watchlist card, and a refresh keeps it; it still expires unwatched). Leave empty to keep the current mark, no to remove it.'
       placeholder: 'yes'
 
   - type: input
     id: snooze_until
     attributes:
       label: Snooze until
-      description: 'Watchlist only, YYYY-MM-DD. An entry left unwatched for 60 days moves to Dropped by itself; this holds it until the date given. Entries marked Requested never expire.'
+      description: 'Watchlist only, YYYY-MM-DD. An entry left unwatched for 60 days moves to Dropped by itself; this holds it until the date given.'
       placeholder: '2027-03-01'
 
   - type: dropdown

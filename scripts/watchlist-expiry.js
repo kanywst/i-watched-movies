@@ -20,13 +20,13 @@ const time = (value) => (value ? new Date(value).getTime() : NaN);
 
 /**
  * The instant an entry leaves the watchlist by itself, as an ISO string, or null for one that
- * never does: anything off the watchlist, anything kt asked for, and an entry with no date to
- * count from. The clock starts when the entry was listed (`listed_at` if it came back to the
+ * never does: anything off the watchlist, and an entry with no date to count from. `requested`
+ * is no exemption, since those are often added on a passing recommendation. The clock starts when the entry was listed (`listed_at` if it came back to the
  * watchlist, else `added`), or on release for a film that was not out yet. `snooze_until` can
  * only push the date later.
  */
 export function watchlistExpiry(m) {
-  if (m.published || m.seen || m.watching || m.dropped || m.requested) return null;
+  if (m.published || m.seen || m.watching || m.dropped) return null;
   const listed = time(m.listed_at || m.added);
   if (Number.isNaN(listed)) return null;
   const released = time(m.release_date);

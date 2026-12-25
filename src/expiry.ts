@@ -5,9 +5,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Days until a watchlist entry is moved to Dropped, or null outside the warning window.
- * `expires_at` is baked in at build time (scripts/watchlist-expiry.js) and already null for
- * requested entries; the countdown is worked out here so it stays right between deploys. 0
- * means it goes on the next run of the daily workflow.
+ * `expires_at` is baked in at build time (scripts/watchlist-expiry.js); the countdown is worked
+ * out here so it stays right between deploys. 0 means it goes on the next run of the daily
+ * workflow.
  */
 export function daysToExpiry(movie: Movie, now: Date): number | null {
   if (!movie.expires_at) return null;

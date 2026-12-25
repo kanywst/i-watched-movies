@@ -35,7 +35,7 @@ export interface Movie {
   drop_reason?: DropReason | '';
   dropped_at?: string | null;
   // Watchlist-only: when the entry moves to Dropped unwatched. Computed at build time by
-  // scripts/watchlist-expiry.js, never stored. Null when it never does (requested entries).
+  // scripts/watchlist-expiry.js, never stored. Null off the watchlist.
   expires_at?: string | null;
   tags: string[];
   national?: string;

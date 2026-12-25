@@ -11,6 +11,7 @@ streaming:
   - 'Hulu'
 checked: '2026-12'
 requested: true
+listed_at: '2026-12-24T16:26:00.000Z'
 cover_image: 'https://image.tmdb.org/t/p/original/3bhkrj58Vtu7enYsRolD1fZdja1.jpg'
 release_date: '1972-03-24'
 summary: 'The ageing head of a New York crime family is shot after refusing to go into narcotics, and the son who wanted no part of the business steps in and becomes the most ruthless of them all.'

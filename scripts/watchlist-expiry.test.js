@@ -16,8 +16,12 @@ describe('watchlistExpiry', () => {
     expect(watchlistExpiry(listed)).toBe(DUE);
   });
 
-  it('never expires a requested entry, or one off the watchlist', () => {
-    for (const flag of ['requested', 'published', 'seen', 'watching', 'dropped']) {
+  it('expires a requested entry like any other', () => {
+    expect(watchlistExpiry({ ...listed, requested: true })).toBe(DUE);
+  });
+
+  it('never expires an entry off the watchlist', () => {
+    for (const flag of ['published', 'seen', 'watching', 'dropped']) {
       expect(watchlistExpiry({ ...listed, [flag]: true })).toBeNull();
     }
   });
@@ -57,7 +61,7 @@ describe('parseMovie', () => {
     expect(fm('').expires_at).toBe(DUE);
     expect(fm("snooze_until: '2026-06-01'").expires_at).toBe('2026-06-01T00:00:00.000Z');
     expect(fm("listed_at: '2026-02-01T00:00:00Z'").expires_at).toBe('2026-04-02T00:00:00.000Z');
-    expect(fm('requested: true').expires_at).toBeNull();
+    expect(fm('requested: true').expires_at).toBe(DUE);
   });
 
   it('reads the drop fields only on a dropped entry', () => {
@@ -85,10 +89,11 @@ describe('expireWatchlist', () => {
 
   it('drops only what is due, with the reason and date', () => {
     const dir = setup();
-    const others = () => ['asked-for', 'snoozed', 'already'].map((s) => read(dir, s));
+    const others = () => ['snoozed', 'already'].map((s) => read(dir, s));
     const before = others();
     const now = new Date('2026-03-03T00:00:00.000Z');
-    expect(expireWatchlist(dir, { now, apply: true }).map((e) => e.slug)).toEqual(['stale']);
+    expect(expireWatchlist(dir, { now, apply: true }).map((e) => e.slug)).toEqual(['asked-for', 'stale']);
+    expect(read(dir, 'asked-for')).toContain('requested: true');
     const out = read(dir, 'stale');
     expect(out).toContain("dropped: true\ndrop_reason: 'expired'\ndropped_at: '2026-03-03T00:00:00.000Z'\n");
     expect(out).toContain("added: '2026-01-01T00:00:00.000Z'");
@@ -106,7 +111,7 @@ describe('expireWatchlist', () => {
   it('writes nothing without apply', () => {
     const dir = setup();
     const before = read(dir, 'stale');
-    expect(expireWatchlist(dir, { now: new Date(DUE) }).map((e) => e.slug)).toEqual(['stale']);
+    expect(expireWatchlist(dir, { now: new Date(DUE) }).map((e) => e.slug)).toEqual(['asked-for', 'stale']);
     expect(read(dir, 'stale')).toBe(before);
   });
 });

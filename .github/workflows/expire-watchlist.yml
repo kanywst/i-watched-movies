@@ -1,8 +1,8 @@
 name: Expire watchlist
 
 # Moves watchlist entries nobody got round to into Dropped, marked `expired`. The rule is in
-# scripts/watchlist-expiry.js; requested entries are exempt there. The card counts down for the
-# last 20 days, so nothing goes without warning.
+# scripts/watchlist-expiry.js. The card counts down for the last 20 days, so nothing goes
+# without warning.
 on:
   schedule:
     # 04:17 JST, off the hour because GitHub delays the crowded slots.
