@@ -2,6 +2,9 @@
 title: 'Obsession'
 title_ja: 'オブセッション 災愛'
 published: false
+dropped: true
+drop_reason: 'expired'
+dropped_at: '2026-12-25T19:36:07.969Z'
 tags:
   - 'Horror'
   - 'Thriller'

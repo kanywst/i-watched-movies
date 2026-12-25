@@ -2,6 +2,9 @@
 title: 'Searching'
 title_ja: 'search／サーチ'
 published: false
+dropped: true
+drop_reason: 'expired'
+dropped_at: '2026-12-25T19:36:07.969Z'
 tags:
   - 'Mystery'
   - 'Thriller'
@@ -12,7 +15,6 @@ streaming:
   - 'U-NEXT'
   - 'Hulu'
 checked: '2026-12'
-recommend_rank: 3
 cover_image: 'https://image.tmdb.org/t/p/original/yuAPCsCGJGSxA7YOW4elF5JNrzK.jpg'
 release_date: '2018-08-24'
 summary: 'A father hunts for his missing daughter almost entirely through screens, starting with her laptop, and every account he opens changes who she was.'

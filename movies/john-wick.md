@@ -2,6 +2,9 @@
 title: 'John Wick'
 title_ja: 'ジョン・ウィック'
 published: false
+dropped: true
+drop_reason: 'expired'
+dropped_at: '2026-12-25T19:36:07.969Z'
 tags:
   - 'Action'
   - 'Thriller'
@@ -13,7 +16,6 @@ streaming:
   - 'U-NEXT'
   - 'Hulu'
 checked: '2026-12'
-recommend_rank: 47
 cover_image: 'https://image.tmdb.org/t/p/original/wXqWR7dHncNRbxoEGybEy7QTe9h.jpg'
 release_date: '2014-10-24'
 summary: 'A retired hitman is pulled back in when a mobster''s son steals his car and kills the dog his late wife left him.'

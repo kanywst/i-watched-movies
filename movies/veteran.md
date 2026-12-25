@@ -3,6 +3,9 @@ title: '베테랑'
 title_en: 'Veteran'
 title_ja: 'ベテラン'
 published: false
+dropped: true
+drop_reason: 'expired'
+dropped_at: '2026-12-25T19:36:07.969Z'
 tags:
   - 'Crime'
   - 'Action'
@@ -12,7 +15,6 @@ streaming:
   - 'Prime Video'
   - 'U-NEXT'
 checked: '2026-12'
-recommend_rank: 48
 cover_image: 'https://image.tmdb.org/t/p/original/59KtPlcr2GQIudEA6B5KNY5NnBf.jpg'
 release_date: '2015-08-05'
 summary: 'A tenacious Seoul detective goes after the untouchable heir of a conglomerate whose violence has always been paid away, and the family''s money works against him at every step.'
