@@ -16,6 +16,10 @@ export function normalizeDropReason(value) {
   return DROP_REASONS.includes(s) ? s : '';
 }
 
+// The scripts' copy of isWatchlist in src/partition.ts, which they cannot import. A new state
+// has to be added to both.
+export const isWatchlist = (m) => !m.published && !m.seen && !m.watching && !m.dropped;
+
 const time = (value) => (value ? new Date(value).getTime() : NaN);
 
 /**
@@ -26,7 +30,7 @@ const time = (value) => (value ? new Date(value).getTime() : NaN);
  * only push the date later.
  */
 export function watchlistExpiry(m) {
-  if (m.published || m.seen || m.watching || m.dropped) return null;
+  if (!isWatchlist(m)) return null;
   const listed = time(m.listed_at || m.added);
   if (Number.isNaN(listed)) return null;
   const released = time(m.release_date);

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { normalizeDropReason } from './watchlist-expiry.js';
+import { isWatchlist, normalizeDropReason } from './watchlist-expiry.js';
 
 const NO_RESPONSE = '_No response_';
 const MOVIES_DIR = 'movies';
@@ -371,16 +371,14 @@ export function mergeMovie(existing, incoming) {
   };
 }
 
-const onWatchlist = (m) => !m.published && !m.seen && !m.watching && !m.dropped;
-
 // The dates behind scripts/watchlist-expiry.js. An entry already dropped keeps the date it was
 // first dropped on (blank if that predates the field), so fixing its poster does not redate it.
 // One coming back to the watchlist starts a new clock in `listed_at`; `added` cannot carry it,
 // because it keeps the day the entry first landed. Any other re-file (a streaming recheck, a
 // rank) leaves the clock running, and only a snooze pushes it back.
 function mergeClock(existing, incoming) {
-  const listed = onWatchlist(incoming);
-  const returning = listed && !onWatchlist(existing);
+  const listed = isWatchlist(incoming);
+  const returning = listed && !isWatchlist(existing);
   let dropped_at = '';
   if (incoming.dropped) dropped_at = existing.dropped ? existing.dropped_at || '' : incoming.dropped_at;
   return {
@@ -395,11 +393,9 @@ function mergeClock(existing, incoming) {
 
 // A rank orders the watchlist only, so an entry that leaves it (logged as Watched, Seen, In
 // Progress or Dropped) sheds its rank rather than carrying a stale one back if it is ever
-// re-queued. Otherwise an empty field keeps the stored rank, and 0 clears it. The
-// watchlist test is restated in normalizeRank (parse-movie.js) and isWatchlist
-// (src/partition.ts); a new state touches all three.
+// re-queued. Otherwise an empty field keeps the stored rank, and 0 clears it.
 function mergeRank(existing, incoming) {
-  if (!onWatchlist(incoming)) return null;
+  if (!isWatchlist(incoming)) return null;
   if (incoming.recommend_rank === 0) return null;
   return incoming.recommend_rank ?? existing.recommend_rank ?? null;
 }
