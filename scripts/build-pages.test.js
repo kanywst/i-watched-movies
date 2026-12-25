@@ -41,6 +41,14 @@ describe('ogImage', () => {
 });
 
 describe('describeMovie', () => {
+  it('says why an entry was dropped when the reason was recorded', () => {
+    const why = (drop_reason) =>
+      describeMovie(movie({ published: false, dropped: true, drop_reason, summary: '' }));
+    expect(why('expired')).toBe('Expired from the watchlist, never watched.');
+    expect(why('quit')).toBe('Dropped partway.');
+    expect(why('')).toBe('Dropped.');
+  });
+
   it('leads with the score for a rated film', () => {
     expect(describeMovie(movie())).toBe('kanywst rated it 8.5/10. A summary.');
   });
@@ -53,7 +61,7 @@ describe('describeMovie', () => {
     [{ seen: true }, 'Seen, not rated.'],
     [{ watching: true }, 'Watching now.'],
     // dropped beats watching, the same precedence as partitionMovies.
-    [{ watching: true, dropped: true }, 'Dropped partway.'],
+    [{ watching: true, dropped: true }, 'Dropped.'],
     // A blank Point on the issue form: watched, but nothing to lead with.
     [{ point: 0 }, 'Watched, not scored.'],
   ])('names the list instead of a score for %o', (flags, lead) => {

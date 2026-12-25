@@ -37,6 +37,8 @@ added: '2026-01-20T04:05:06Z'`,
       seen: false,
       watching: false,
       dropped: false,
+      drop_reason: '',
+      dropped_at: null,
       tags: ['A', 'B'],
       national: 'Japan',
       cover_image: 'https://example.com/c.png',
@@ -53,6 +55,7 @@ added: '2026-01-20T04:05:06Z'`,
       requested: false,
       added: '2026-01-20T04:05:06.000Z',
       content: '\nBody text\n',
+      expires_at: null,
     });
   });
 

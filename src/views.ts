@@ -29,7 +29,7 @@ export interface ViewSpec {
    * to order by; every other list is unwatched or unfinished, so sorting those by watch
    * date compared zeroes and handed the grid whatever order glob happened to return. They
    * default to `added_desc` instead, newest entry first, except the Watchlist, which opens on
-   * its recommended order (src/recommendOrder.ts). A sort the reader picks is held in
+   * its recommended order (src/recommendOrder.ts), and Dropped, which opens on what left last. A sort the reader picks is held in
    * the query string and survives a tab switch, so this is only ever the starting point.
    */
   defaultSort: SortKey;
@@ -43,7 +43,7 @@ export const VIEW_SPECS: ViewSpec[] = [
   { key: 'watching', label: 'In Progress', icon: Play, source: 'watching', showCount: true, defaultSort: 'added_desc' },
   { key: 'watchlist', label: 'Watchlist', icon: Bookmark, source: 'watchlist', showCount: true, defaultSort: 'recommended' },
   { key: 'seen', label: 'Seen', icon: Check, source: 'seen', showCount: true, defaultSort: 'added_desc' },
-  { key: 'dropped', label: 'Dropped', icon: CircleSlash, source: 'dropped', showCount: true, defaultSort: 'added_desc' },
+  { key: 'dropped', label: 'Dropped', icon: CircleSlash, source: 'dropped', showCount: true, defaultSort: 'dropped_desc' },
   { key: 'history', label: 'History', icon: Activity, source: null, showCount: true, defaultSort: 'watch_date_desc' },
   { key: 'stats', label: 'Stats', icon: ChartColumn, source: null, showCount: false, defaultSort: 'watch_date_desc' },
 ];
@@ -69,6 +69,11 @@ export const viewSpec = (v: View): ViewSpec => BY_KEY[v];
  * The sorts a list's dropdown offers, which is also what App accepts from `?sort=`.
  * `recommended` is the watchlist's own order (src/recommendOrder.ts), so the other lists
  * neither offer it nor take it from a link: opened on Watched it falls back to the default.
+ * `dropped_desc` belongs to Dropped the same way.
  */
 export const sortOptionsFor = (source: ViewSpec['source']) =>
-  source === 'watchlist' ? SORT_OPTIONS : SORT_OPTIONS.filter(o => o.value !== 'recommended');
+  SORT_OPTIONS.filter(
+    o =>
+      (o.value !== 'recommended' || source === 'watchlist') &&
+      (o.value !== 'dropped_desc' || source === 'dropped'),
+  );

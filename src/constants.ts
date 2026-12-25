@@ -7,6 +7,9 @@ import huluLogo from './assets/streaming/hulu.svg';
 
 export const RANK_LIMIT = 3;
 export const NEW_LIMIT = 2;
+// A watchlist card starts counting down this many days before it expires. The expiry itself
+// is WATCHLIST_EXPIRY_DAYS in scripts/watchlist-expiry.js.
+export const EXPIRY_WARNING_DAYS = 20;
 // How many tied films a podium step names before folding the rest into "and N more", from
 // the `sm` breakpoint up (a phone gets the count only). Two ran to three lines under a 144px
 // flank step on 2026-09-23.
@@ -175,6 +178,7 @@ export const LANGUAGE_OPTIONS: { value: Language; label: string; title: string }
 // the other lists, so App offers it only where the grid shows the watchlist.
 export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'recommended', label: 'Recommended' },
+  { value: 'dropped_desc', label: 'Dropped (Newest)' },
   { value: 'watch_date_desc', label: 'Watch Date (Newest)' },
   { value: 'watch_date_asc', label: 'Watch Date (Oldest)' },
   { value: 'added_desc', label: 'Added (Newest)' },

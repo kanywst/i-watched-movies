@@ -55,7 +55,8 @@ describe('viewSpec', () => {
   it('opens the lists with no watch_date on added order, and the watchlist on its own', () => {
     expect(viewSpec('watched').defaultSort).toBe('watch_date_desc');
     expect(viewSpec('watchlist').defaultSort).toBe('recommended');
-    for (const key of ['watching', 'seen', 'dropped'] as const) {
+    expect(viewSpec('dropped').defaultSort).toBe('dropped_desc');
+    for (const key of ['watching', 'seen'] as const) {
       expect(viewSpec(key).defaultSort).toBe('added_desc');
     }
   });
@@ -66,12 +67,13 @@ describe('viewSpec', () => {
     }
   });
 
-  it('offers the recommended order on the watchlist only', () => {
-    expect(sortOptionsFor('watchlist').map(o => o.value)).toEqual(SORT_OPTIONS.map(o => o.value));
-    for (const source of ['watched', 'watching', 'seen', 'dropped', null] as const) {
-      const offered = sortOptionsFor(source).map(o => o.value);
-      expect(offered).not.toContain('recommended');
-      expect(offered).toHaveLength(SORT_OPTIONS.length - 1);
+  it('offers the recommended and dropped orders on their own list only', () => {
+    const own = { recommended: 'watchlist', dropped_desc: 'dropped' } as const;
+    for (const source of ['watched', 'watching', 'watchlist', 'seen', 'dropped', null] as const) {
+      const expected = SORT_OPTIONS.map(o => o.value).filter(
+        v => !(v in own) || own[v as keyof typeof own] === source,
+      );
+      expect(sortOptionsFor(source).map(o => o.value)).toEqual(expected);
     }
   });
 });

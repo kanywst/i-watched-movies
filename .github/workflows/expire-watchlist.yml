@@ -1,0 +1,84 @@
+name: Expire watchlist
+
+# Moves watchlist entries nobody got round to into Dropped, marked `expired`. The rule is in
+# scripts/watchlist-expiry.js; requested entries are exempt there. The card counts down for the
+# last 20 days, so nothing goes without warning.
+on:
+  schedule:
+    # 04:17 JST, off the hour because GitHub delays the crowded slots.
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List what would expire without changing anything
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  # To dispatch pages.yml after the push.
+  actions: write
+
+concurrency:
+  group: expire-watchlist
+  cancel-in-progress: false
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Expire entries
+        id: expire
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/expire-watchlist.js > "$RUNNER_TEMP/expired.tsv"
+          else
+            node scripts/expire-watchlist.js --apply > "$RUNNER_TEMP/expired.tsv"
+          fi
+          {
+            echo '### Expired from the watchlist'
+            sed 's/^/- /' "$RUNNER_TEMP/expired.tsv"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$(git status --porcelain -- movies)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A push made with GITHUB_TOKEN starts no CI run, so this is the only gate.
+      - name: Validate (lint + test + build)
+        if: steps.expire.outputs.changed == 'true'
+        run: |
+          npm run lint
+          npm test
+          npm run build
+
+      # Rebased rather than forced when an issue merge landed in the meantime. A conflict fails
+      # the job, and tomorrow's run starts again from the new main.
+      - name: Commit and push
+        if: steps.expire.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add movies
+          COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
+          git commit -m "chore(movies): expire $COUNT unwatched from the watchlist" \
+            -m "$(cut -f1 "$RUNNER_TEMP/expired.tsv")"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Deploy to GitHub Pages
+        if: steps.expire.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main

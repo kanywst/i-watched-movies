@@ -65,6 +65,16 @@ describe('sortMovies', () => {
   // added orders the lists that carry no watch_date, and it is the one sort key whose
   // field is optional on Movie, so a stampless entry has to land at the bottom of _desc
   // rather than in the middle of the run.
+  it('orders dropped_desc by drop date, then added for the undated ones', () => {
+    const list = [
+      make({ id: 'undated-old', added: '2026-01-01T00:00:00Z' }),
+      make({ id: 'first', dropped_at: '2026-12-01T00:00:00Z', added: '2026-01-01T00:00:00Z' }),
+      make({ id: 'undated-new', added: '2026-11-01T00:00:00Z' }),
+      make({ id: 'last', dropped_at: '2026-12-20T00:00:00Z', added: '2025-01-01T00:00:00Z' }),
+    ];
+    expect(ids(sortMovies(list, 'dropped_desc'))).toEqual(['last', 'first', 'undated-new', 'undated-old']);
+  });
+
   it('puts an entry with no added stamp last under added_desc', () => {
     const withMissing: Movie[] = [
       make({ id: 'old', added: '2026-01-01T00:00:00Z' }),
