@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    # typescript-eslint pins its typescript peer to <6.1.0 (8.77.0, checked
+    # 2026-12-26) and refuses to load on TypeScript 7, so npm ci and lint both
+    # fail. Remove this once its peer range allows 7:
+    #   npm view typescript-eslint peerDependencies.typescript
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     groups:
       minor-and-patch:
         update-types:
