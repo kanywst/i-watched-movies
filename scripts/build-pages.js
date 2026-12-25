@@ -174,6 +174,15 @@ blockquote{margin:1.5rem 0 0;padding-left:1rem;border-left:3px solid var(--accen
 .open:hover{filter:brightness(1.08)}
 .open:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 </style>
+<!-- page views, counted without cookies; the host is in the path because every site shares one GoatCounter account -->
+<script>
+  window.goatcounter = { path: (p) => 'kanywst.github.io' + p };
+</script>
+<script
+  async
+  data-goatcounter="https://kanywst.goatcounter.com/count"
+  src="https://gc.zgo.at/count.js"
+></script>
 </head>
 <body>
 <header><div class="wrap"><a class="mark" href="../../">The Movies <em>${escape(AUTHOR)}</em> Watched</a></div></header>

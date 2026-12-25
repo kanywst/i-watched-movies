@@ -51,6 +51,15 @@
     <!-- Every poster in the grid comes from here, so pay the DNS + TLS handshake in
          parallel with the JS rather than when the first card mounts. -->
     <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+    <!-- page views, counted without cookies; the host is in the path because every site shares one GoatCounter account -->
+    <script>
+      window.goatcounter = { path: (p) => location.host + p };
+    </script>
+    <script
+      async
+      data-goatcounter="https://kanywst.goatcounter.com/count"
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </head>
   <body class="bg-stone-50 text-stone-900 dark:bg-dark-bg dark:text-dark-text min-h-screen selection:bg-stone-300/60 dark:selection:bg-purple-500/30">
     <div id="root"></div>
