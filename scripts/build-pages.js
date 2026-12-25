@@ -38,7 +38,6 @@ export const ogImage = (url) => {
 
 const year = (iso) => (/^\d{4}/.exec(iso || '') || [''])[0];
 
-/** Which list the entry sits in, mirroring partitionMovies' precedence. */
 const DROPPED_STATE = {
   expired: 'Expired from the watchlist, never watched.',
   quit: 'Dropped partway.',
@@ -46,6 +45,7 @@ const DROPPED_STATE = {
   unavailable: 'Dropped, no longer streaming.',
 };
 
+/** Which list the entry sits in, mirroring partitionMovies' precedence. */
 function stateOf(m) {
   if (m.dropped) return DROPPED_STATE[m.drop_reason] || 'Dropped.';
   if (m.watching) return 'Watching now.';
