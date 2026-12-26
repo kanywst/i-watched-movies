@@ -297,6 +297,13 @@ const App: React.FC = () => {
     [openMovieFrom],
   );
 
+  // From one film of a series to another, with the dialog already open. No transition: both
+  // posters would be the dialog's own, so there is no card for the morph to start from.
+  const openInSeries = useCallback(
+    (movie: Movie) => setUrlState({ selected: movie.id }, { history: 'push' }),
+    [setUrlState],
+  );
+
   // Closing runs the other way: the modal already holds the name in the old state, and the
   // card takes it back in the new one. Both happen in the same commit, so the name is never
   // on two live elements at once, which is what aborts a transition.
@@ -557,11 +564,14 @@ const App: React.FC = () => {
       </footer>
 
       {/* Detail Modal */}
+      {/* Keyed so moving along a series opens the next film from the top, focus included. */}
       <MovieDetailModal
+        key={selectedMovie?.id ?? ''}
         movie={selectedMovie}
         lang={lang}
         setLanguage={setLanguage}
         onClose={closeMovie}
+        onOpenMovie={openInSeries}
       />
     </div>
   );

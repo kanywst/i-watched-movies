@@ -1,4 +1,5 @@
 import moviesData from './data/movies.json';
+import seriesData from './data/series.json';
 import type { Movie, View } from './types';
 import { countGenres, partitionMovies } from './partition';
 import { buildRatedPoints } from './scoreBand';
@@ -6,6 +7,7 @@ import { podiumSteps, rankById } from './podium';
 import { RANK_LIMIT } from './constants';
 import { computeTasteProfile, recommendWatchlist } from './taste';
 import { recommendationOrder } from './recommendOrder';
+import { buildSeriesIndex } from './series';
 
 /**
  * The diary is a static JSON module baked at build time, so every partition of it is a
@@ -17,6 +19,9 @@ import { recommendationOrder } from './recommendOrder';
  * cover (movies.json is a gitignored build artifact and CI tests before it is generated).
  */
 export const ALL_MOVIES = moviesData as Movie[];
+
+/** The film series an entry belongs to, by entry id. See src/series.ts. */
+export const SERIES_BY_ID = buildSeriesIndex(seriesData, ALL_MOVIES);
 
 const PARTITIONS = partitionMovies(ALL_MOVIES);
 
