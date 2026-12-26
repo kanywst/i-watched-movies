@@ -114,7 +114,7 @@ const ReignRow: React.FC<ReignRowProps> = ({ reign, longest, onOpenMovie }) => {
             }}
           />
         </span>
-        <span className="flex flex-wrap gap-x-2 text-[11px] text-stone-500 tabular-nums">
+        <span className="flex flex-wrap gap-x-2 text-xs text-stone-500 dark:text-stone-400 tabular-nums">
           <span>
             {current
               ? `holding since ${formatDate(reign.from)}`
@@ -160,7 +160,7 @@ const EventRow: React.FC<EventRowProps> = ({ event, onOpenMovie }) => (
         </span>
       </span>
       {event.displaced && (
-        <span className="truncate text-[11px] text-stone-500">
+        <span className="truncate text-xs text-stone-500 dark:text-stone-400">
           pushes out {event.displaced.title}
         </span>
       )}

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { format } from 'date-fns';
-import { Flame, Trophy, CalendarCheck, Clapperboard } from 'lucide-react';
+import { Flame, Trophy, CalendarCheck, CalendarDays, Clapperboard } from 'lucide-react';
 import type { Movie } from '../types';
 import type { ActivityDay, ActivitySummary } from '../activity';
 import { Stat } from './ui/Stat';
@@ -101,6 +101,13 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ summary, onOpe
     };
   }, [hover]);
 
+  // Too wide for a phone, so it scrolls, and what a reader wants first is the recent end.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
+
   const cols = weeks.length;
   const gridWidth = LEFT_PAD + cols * STEP;
   const gridHeight = TOP_PAD + 7 * STEP;
@@ -109,16 +116,16 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ summary, onOpe
   return (
     <section aria-label="Viewing history" className="mb-10">
       {/* Summary stats */}
-      <div className="flex flex-wrap gap-x-10 gap-y-4 mb-8">
+      <div className="grid grid-cols-3 gap-x-4 gap-y-4 mb-8 sm:flex sm:flex-wrap sm:gap-x-10">
         <Stat icon={Clapperboard} value={total} label="in the last year" />
         <Stat icon={CalendarCheck} value={activeDays} label="active days" />
         <Stat icon={Flame} value={currentStreak} label="current streak" suffix="d" />
         <Stat icon={Trophy} value={longestStreak} label="longest streak" suffix="d" />
         {busiestDay && (
           <Stat
-            icon={Clapperboard}
+            icon={CalendarDays}
             value={busiestDay.count}
-            label={`busiest, ${format(parseIso(busiestDay.date), 'MMM d')}`}
+            label={`on ${format(parseIso(busiestDay.date), 'MMM d')}, busiest day`}
           />
         )}
       </div>
@@ -128,8 +135,14 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ summary, onOpe
         {total} films watched across {activeDays} days in the last year. Days with a film are
         listed below; activate one to open its film.
       </p>
-      <div className="relative overflow-x-auto pb-2">
-        <svg width={gridWidth} height={gridHeight} className="block">
+      <div ref={scrollRef} className="relative overflow-x-auto pb-2">
+        {/* Fills the page where there is room and scrolls below its natural size, so a cell is
+            never smaller than CELL. */}
+        <svg
+          viewBox={`0 0 ${gridWidth} ${gridHeight}`}
+          className="block w-full h-auto"
+          style={{ minWidth: gridWidth }}
+        >
           {/* Month labels */}
           {monthLabels.map(({ index, label }) => (
             <text
@@ -265,19 +278,19 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ summary, onOpe
               className="flex flex-1 flex-col items-center justify-end h-full min-w-0"
               title={`${m.count} in ${m.label}`}
             >
-              <span className="text-[10px] text-stone-400 tabular-nums mb-1">{m.count || ''}</span>
+              <span className="text-xs text-stone-600 dark:text-stone-300 tabular-nums mb-1">{m.count || ''}</span>
               {/* shrink-0 keeps the bar at its true percentage height; without it the flex
                   column squeezes the tallest bar to fit the count label and skews the scale. */}
               <div
-                className="w-full shrink-0 rounded-t bg-stone-300 dark:bg-stone-600"
-                style={{ height: `${(m.count / maxMonthly) * 100}%`, minHeight: m.count ? 3 : 0 }}
+                className="w-full max-w-10 shrink-0 rounded-t"
+                style={{ backgroundColor: 'var(--act-3)', height: `${(m.count / maxMonthly) * 100}%`, minHeight: m.count ? 3 : 0 }}
               />
             </div>
           ))}
         </div>
         <div className="flex gap-2 mt-1.5">
           {monthly.map(m => (
-            <span key={m.key} className="flex-1 text-center text-[10px] text-stone-500 dark:text-stone-400">
+            <span key={m.key} className="flex-1 text-center text-xs text-stone-500 dark:text-stone-400">
               {m.label}
             </span>
           ))}

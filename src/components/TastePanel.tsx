@@ -39,7 +39,11 @@ const GENRE_ROWS = 10;
 
 const fmt = (n: number) => n.toFixed(1);
 const fmt2 = (n: number) => n.toFixed(2);
-const signed = (n: number) => `${n >= 0 ? '+' : '-'}${Math.abs(n).toFixed(1)}`;
+/** Signed to one decimal. A delta that rounds to nothing takes no sign, so never "-0.0". */
+const signed = (n: number) => {
+  const abs = Math.abs(n).toFixed(1);
+  return abs === '0.0' ? abs : `${n > 0 ? '+' : '-'}${abs}`;
+};
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOpenMovie }) => {
@@ -61,6 +65,15 @@ export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOp
     );
   }
 
+  // One scale for the four lists, so a bar means the same in each: scaled per list, -0.3 under
+  // Release timing drew twice the bar of -0.3 under Countries. Single-film rows do not set it.
+  const maxDelta = Math.max(
+    0.1,
+    ...[profile.genres.slice(0, GENRE_ROWS), profile.countries, profile.eras, profile.timing]
+      .flat()
+      .filter(a => a.count >= MIN_AFFINITY_SAMPLE)
+      .map(a => Math.abs(a.delta)),
+  );
   const topGenre = profile.genres[0] ?? null;
   const lift = [...profile.genres]
     .filter(a => a.count >= MIN_AFFINITY_SAMPLE)
@@ -73,7 +86,7 @@ export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOp
         title="Taste profile"
         note={`Every delta is measured against the ${fmt(profile.baseline)} average.`}
       >
-        <div className="flex flex-wrap gap-x-10 gap-y-4 mb-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-4 mb-8 sm:flex sm:flex-wrap sm:gap-x-10">
           {topGenre && (
             <Stat value={topGenre.key} label={`most watched, ${topGenre.count} films`} />
           )}
@@ -96,19 +109,22 @@ export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOp
             title="Genres"
             items={profile.genres.slice(0, GENRE_ROWS)}
             baseline={profile.baseline}
+            maxDelta={maxDelta}
           />
           <div className="flex flex-col gap-10">
             <AffinityList
               title="Countries"
               items={profile.countries}
               baseline={profile.baseline}
+              maxDelta={maxDelta}
               flags
             />
-            <AffinityList title="Eras" items={profile.eras} baseline={profile.baseline} />
+            <AffinityList title="Eras" items={profile.eras} baseline={profile.baseline} maxDelta={maxDelta} />
             <AffinityList
               title={`Release timing (on release = within ${NEW_RELEASE_WINDOW_DAYS} days)`}
               items={profile.timing}
               baseline={profile.baseline}
+              maxDelta={maxDelta}
             />
           </div>
         </div>
@@ -119,7 +135,7 @@ export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOp
         title="Scoring habits"
         note={`How the 0-10 scale actually gets used across ${profile.total} rated films.`}
       >
-        <div className="flex flex-wrap gap-x-10 gap-y-4 mb-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-4 mb-8 sm:flex sm:flex-wrap sm:gap-x-10">
           <Stat value={fmt(profile.median)} label="median score" />
           <Stat value={fmt(profile.spread)} label="spread (σ)" />
           <Stat
@@ -181,7 +197,7 @@ export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOp
                     >
                       <span className="tabular-nums text-stone-500 w-8 shrink-0">{m.point}</span>
                       <span className="text-stone-700 dark:text-stone-200 truncate">{m.title}</span>
-                      <span className="ml-auto shrink-0 text-xs text-stone-400 tabular-nums">
+                      <span className="ml-auto shrink-0 text-xs text-stone-500 dark:text-stone-400 tabular-nums">
                         {signed(m.point - profile.baseline)}
                       </span>
                     </button>
@@ -244,7 +260,7 @@ export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOp
                     <span className="text-sm font-medium leading-tight text-stone-800 dark:text-stone-200 line-clamp-1">
                       {rec.movie.title}
                     </span>
-                    <span className="flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-stone-500">
+                    <span className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-stone-500 dark:text-stone-400">
                       {rec.reasons.length > 0 ? (
                         rec.reasons.map(r => (
                           <span key={r.key} className="whitespace-nowrap">
@@ -260,7 +276,7 @@ export const TastePanel: React.FC<TastePanelProps> = ({ watched, watchlist, onOp
                     <span className="block text-lg font-light tabular-nums text-stone-800 dark:text-stone-200">
                       {fmt(rec.predicted)}
                     </span>
-                    <span className="block text-[11px] text-stone-400">predicted</span>
+                    <span className="sr-only">predicted</span>
                   </span>
                 </button>
               </li>
@@ -305,10 +321,10 @@ const Section: React.FC<SectionProps> = ({ icon: Icon, title, note, aside, child
       {/* Was uppercase with 0.2em tracking, the same eyebrow treatment the masthead used to
           carry and the only place on the site still doing it. A section heading identifies a
           section; it does not need to shout. */}
-      <h2 className="text-sm font-semibold text-stone-800 dark:text-stone-200">{title}</h2>
+      <h2 className="font-wordmark text-xl font-bold text-stone-800 dark:text-stone-200">{title}</h2>
     </div>
-    <p className={clsx('text-xs text-stone-500', aside ? 'mb-2' : 'mb-8')}>{note}</p>
-    {aside && <p className="text-xs text-stone-500 mb-8 max-w-prose">{aside}</p>}
+    <p className={clsx('max-w-prose text-sm text-stone-600 dark:text-stone-400', aside ? 'mb-2' : 'mb-8')}>{note}</p>
+    {aside && <p className="text-sm text-stone-600 dark:text-stone-400 mb-8 max-w-prose">{aside}</p>}
     {children}
   </section>
 );
@@ -326,48 +342,49 @@ interface AffinityListProps {
   title: string;
   items: Affinity[];
   baseline: number;
+  /** The delta that fills half the bar. One value for every list on the page. */
+  maxDelta: number;
   flags?: boolean;
 }
 
-const AffinityList: React.FC<AffinityListProps> = ({ title, items, baseline, flags }) => {
-  // Scale the bars to the widest delta on show, so a diary with narrow deltas still reads.
-  const maxDelta = Math.max(...items.map(a => Math.abs(a.delta)), 0.1);
+const AffinityList: React.FC<AffinityListProps> = ({ title, items, baseline, maxDelta, flags }) => {
 
   return (
     <div className="flex flex-col gap-3">
-      <Label>{title}</Label>
+      {/* The figures were unlabelled, so 34 and 7.9 had to be guessed at. */}
+      <div className="flex items-end gap-3 text-xs text-stone-500 dark:text-stone-400">
+        <span className="flex-1 font-medium">{title}</span>
+        <span aria-hidden="true" className="w-8 text-right">films</span>
+        <span aria-hidden="true" className="w-8 text-right">avg</span>
+        <span aria-hidden="true" className="w-10 text-right">vs avg</span>
+      </div>
       {items.length === 0 ? (
         <p className="text-sm text-stone-500">Nothing tagged yet.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {items.map(item => {
             const thin = item.count < MIN_AFFINITY_SAMPLE;
-            const width = (Math.abs(item.delta) / maxDelta) * 50;
+            // No sliver either way for a delta the column beside it prints as 0.0.
+            const width = signed(item.delta) === '0.0' ? 0 : Math.min(Math.abs(item.delta) / maxDelta, 1) * 50;
             return (
               <li
                 key={item.key}
-                className={clsx('flex items-center gap-3 text-sm', thin && 'opacity-45')}
+                className={clsx('flex items-center gap-3 text-sm', thin && 'opacity-70')}
                 title={
                   thin
                     ? `${item.key}: one film only, so the average says little`
                     : `${item.key}: ${item.count} films, average ${fmt(item.average)} against a baseline of ${fmt(baseline)}`
                 }
               >
-                <span className="flex-1 min-w-0 truncate text-stone-700 dark:text-stone-200">
+                <span className="w-24 sm:w-28 shrink-0 truncate text-stone-700 dark:text-stone-200">
                   {flags && item.key in COUNTRY_FLAGS && (
                     <span className="mr-1.5">{COUNTRY_FLAGS[item.key]}</span>
                   )}
                   {item.key}
                 </span>
-                <span className="w-6 text-right text-xs tabular-nums text-stone-400">
-                  {item.count}
-                </span>
-                <span className="w-8 text-right text-xs tabular-nums text-stone-500">
-                  {fmt(item.average)}
-                </span>
                 {/* Diverging bar: the centre line is the personal average, so the direction
                     of the bar is the whole point and its length is the size of the gap. */}
-                <span className="relative w-20 sm:w-24 h-1.5 shrink-0" aria-hidden="true">
+                <span className="relative h-2 min-w-0 flex-1" aria-hidden="true">
                   <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-stone-300 dark:bg-white/15" />
                   <span
                     className={clsx(
@@ -379,7 +396,13 @@ const AffinityList: React.FC<AffinityListProps> = ({ title, items, baseline, fla
                     style={{ width: `${width}%` }}
                   />
                 </span>
-                <span className="w-10 text-right text-xs tabular-nums text-stone-500">
+                <span className="w-8 text-right text-xs tabular-nums text-stone-500 dark:text-stone-400">
+                  {item.count}
+                </span>
+                <span className="w-8 text-right text-xs tabular-nums text-stone-600 dark:text-stone-300">
+                  {fmt(item.average)}
+                </span>
+                <span className="w-10 text-right text-xs tabular-nums text-stone-600 dark:text-stone-300">
                   {signed(item.delta)}
                 </span>
               </li>
@@ -412,7 +435,7 @@ const Histogram: React.FC<HistogramProps> = ({ habits, baseline }) => {
               className="flex flex-1 flex-col items-center justify-end h-full min-w-0"
               title={`${bucket.count} rated ${bucket.start} to ${bucket.start + SCORE_BUCKET_STEP}`}
             >
-              <span className="text-[10px] text-stone-400 tabular-nums mb-1">
+              <span className="text-xs text-stone-500 dark:text-stone-400 tabular-nums mb-1">
                 {bucket.count || ''}
               </span>
               {/* shrink-0 keeps the bar at its true percentage height, matching the
@@ -437,7 +460,7 @@ const Histogram: React.FC<HistogramProps> = ({ habits, baseline }) => {
         {habits.buckets.map(bucket => (
           <span
             key={bucket.start}
-            className="flex-1 text-center text-[10px] text-stone-500 dark:text-stone-400 tabular-nums"
+            className="flex-1 text-center text-xs text-stone-500 dark:text-stone-400 tabular-nums"
           >
             {Number.isInteger(bucket.start) ? bucket.start : ''}
           </span>
