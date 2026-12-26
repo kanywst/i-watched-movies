@@ -10,6 +10,8 @@ export const NEW_LIMIT = 2;
 // A watchlist card starts counting down this many days before it expires. The expiry itself
 // is WATCHLIST_EXPIRY_DAYS in scripts/watchlist-expiry.js.
 export const EXPIRY_WARNING_DAYS = 20;
+// Inside this many days the countdown takes the accent.
+export const EXPIRY_URGENT_DAYS = 7;
 // How many tied films a podium step names before folding the rest into "and N more", from
 // the `sm` breakpoint up (a phone gets the count only). Two ran to three lines under a 144px
 // flank step on 2026-09-23.

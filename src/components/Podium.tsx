@@ -246,9 +246,7 @@ const PodiumPlace: React.FC<PodiumPlaceProps> = ({ step, slot, index, transition
         </div>
 
         {/* The title is held to two lines' height whether it needs them or not, so every
-            step's score sits the same distance above its plinth. The score is here rather
-            than as a chip on the poster: on the podium the number is the point, and a chip
-            over artwork is what the grid does for sixty films at once. */}
+            step's score sits the same distance above its plinth. */}
         <div className="mt-2.5 mb-2 flex flex-col items-center text-center">
           <h3
             className={clsx(

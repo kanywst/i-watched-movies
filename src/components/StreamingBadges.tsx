@@ -19,10 +19,11 @@ const ServicePill: React.FC<{
   title: string;
   detail: boolean;
 }> = ({ svc, href, title, detail }) => {
-  const logoHeight = detail ? 15 : 12;
+  const logoHeight = detail ? 15 : 11;
   const pillClass = clsx(
-    'inline-flex items-center rounded-full text-white shadow-sm',
-    detail ? 'px-3 py-1.5 transition-transform hover:scale-105' : 'px-2.5 py-1',
+    // The ring is for the brands that are black: on the dark page they had no edge at all.
+    'inline-flex items-center justify-center rounded text-white ring-1 ring-inset ring-white/15',
+    detail ? 'h-8 px-3 transition-opacity hover:opacity-85' : 'h-5 px-2',
   );
   const content = svc.logo ? (
     // brightness(0) invert(1) repaints any logo (black, coloured, gradient) to a flat
@@ -80,7 +81,7 @@ export const StreamingBadges: React.FC<StreamingBadgesProps> = ({ movie, variant
   const detail = variant === 'detail';
 
   return (
-    <div className={clsx('flex flex-wrap items-center', detail ? 'mt-4 gap-2' : 'gap-1.5')}>
+    <div className={clsx('flex flex-wrap items-center', detail ? 'mt-5 gap-2' : 'mt-1 gap-1')}>
       {services.map((key) => {
         const svc = STREAMING_SERVICES[key];
         const href = svc.search ? svc.search(movie.title) : justWatchSearchUrl(movie.title);
@@ -88,21 +89,16 @@ export const StreamingBadges: React.FC<StreamingBadgesProps> = ({ movie, variant
       })}
 
       {detail && (
-        <span className="inline-flex items-center gap-1.5 text-[11px] text-stone-400 dark:text-stone-500">
-          {movie.checked && (
-            <>
-              <span className="tabular-nums">Checked {movie.checked}</span>
-              <span aria-hidden="true">·</span>
-            </>
-          )}
+        <span className="inline-flex flex-wrap items-center gap-x-2 text-xs text-stone-500 dark:text-stone-400">
+          {movie.checked && <span className="tabular-nums">Checked {movie.checked}</span>}
           <a
             href={justWatchSearchUrl(movie.title)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="underline decoration-dotted underline-offset-2 hover:text-stone-600 dark:hover:text-stone-300"
+            className="underline decoration-dotted underline-offset-2 hover:text-stone-800 dark:hover:text-stone-200"
           >
-            JustWatch で最新を確認
+            See JustWatch
           </a>
         </span>
       )}
