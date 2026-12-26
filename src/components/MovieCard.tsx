@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image as ImageIcon, Medal, Award, Crown, Heart, Hourglass } from 'lucide-react';
+import { Image as ImageIcon, Medal, Award, Crown, Sparkles, Heart, Hourglass } from 'lucide-react';
 import { Movie } from '../types';
 import { clsx } from 'clsx';
 import { COUNTRY_FLAGS, EXPIRY_URGENT_DAYS } from '../constants';
@@ -19,24 +19,34 @@ const CARD_SIZES =
   '(min-width: 1280px) 220px, (min-width: 1024px) 23vw, (min-width: 768px) 30vw, 45vw';
 
 /**
- * The score's ink, by where it stands in the diary (src/scoreBand.ts). One ramp of presence,
- * not a traffic light: contrast climbs with the score and the accent is spent on the
- * top band, so a grid reads as a spread at a glance.
+ * The score chip, by where the score stands in the diary (src/scoreBand.ts). One ramp of
+ * presence, not a traffic light: the chip gains weight and steps from dark glass to a white
+ * fill to the accent as the score climbs, so a grid reads as a spread at a glance without a
+ * second colour system competing with the accent and the heatmap's greens.
  *
- * It prints under the poster, not on it. As a chip on the artwork it sat on the title lettering
- * of poster after poster; Letterboxd, Rotten Tomatoes and TMDB all keep it off the art too
- * (looked at 2026-12-27). Every step has to clear 4.5:1 on the page ground of its theme.
+ * Nothing here is dimmed to the point of costing legibility. Standing low on this scale is
+ * a real thing to show, but a chip printed over arbitrary artwork has to survive the poster
+ * under it, so the low band recedes by giving up size and weight rather than contrast: it
+ * keeps the same black/65 fill as mid, whose worst case is a pure-white poster behind it
+ * (5.6:1 for stone-200, 7.0:1 for white, against a 4.5:1 floor at these sizes). A lighter
+ * fill read as more recessive and was the wrong trade, since black/55 drops to 3.8:1 there.
+ * The guarantee has to hold for any poster, not for the ones in the diary today.
  */
-const SCORE_TEXT: Record<ScoreBand, { className: string; style?: React.CSSProperties }> = {
-  low: { className: 'text-stone-500 dark:text-stone-400' },
-  mid: { className: 'text-stone-700 dark:text-stone-300' },
-  high: { className: 'text-stone-950 dark:text-white' },
-  top: { className: '', style: { color: 'var(--accent-a-ink)' } },
+const SCORE_CHIP: Record<ScoreBand, { className: string; style?: React.CSSProperties }> = {
+  low: {
+    className: 'px-1.5 text-[11px] font-normal bg-black/65 text-stone-200 border-white/5',
+  },
+  mid: {
+    className: 'px-2 text-sm font-medium bg-black/65 text-white border-white/10',
+  },
+  high: {
+    className: 'px-2 text-sm font-semibold bg-white/95 text-stone-900 border-black/10',
+  },
+  top: {
+    className: 'px-2 text-[15px] font-bold text-white border-white/25',
+    style: { backgroundColor: 'var(--accent-a-solid)' },
+  },
 };
-
-/** Big enough to be read across the grid: at 16px it was lost beside the title. */
-const SCORE_SIZE =
-  'shrink-0 font-wordmark text-[26px] sm:text-3xl font-extrabold leading-none tracking-tight tabular-nums';
 
 interface MovieCardProps {
   movie: Movie;
@@ -92,7 +102,7 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
   const expired = Boolean(movie.dropped) && movie.drop_reason === 'expired';
   const dropBadge = movie.dropped && movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].badge : null;
   const clockLabel = daysLeft !== null ? expiryLabel(daysLeft) : dropBadge;
-  const score = hasScore ? SCORE_TEXT[bandOf(RATED_POINTS, movie.point)] : null;
+  const chip = hasScore ? SCORE_CHIP[bandOf(RATED_POINTS, movie.point)] : null;
   // The fallback for a series watched partway, which has no entry score at all. Only one
   // season reaches the card; see src/seasons.ts for which and why.
   const seasonScore = cardSeasonScore(movie, hasScore);
@@ -212,6 +222,41 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
           </div>
         )}
 
+        {/* The masthead accent, not rose-500: the two sat on screen together on the Watched
+            grid as near-identical but unequal pinks. The darkened `-solid` rather than the
+            bright accent because this is a fill under white text. */}
+        {isNew && (
+          <div
+            className="absolute bottom-2 left-2 z-40 px-2 py-0.5 backdrop-blur-md shadow-lg border border-white/10 rounded-full flex items-center gap-1"
+            style={{ backgroundColor: 'var(--accent-a-solid)' }}
+          >
+            <Sparkles className="w-2.5 h-2.5 text-white" />
+            <span className="text-[10px] font-semibold text-white tracking-wide">NEW</span>
+          </div>
+        )}
+
+        {/* Bottom left, which only a Watched card's NEW badge also uses. Amber is the clock's
+            colour and nothing else's: amber on dark while the days count down, filled for the
+            last week and once the time has run out. White on black here was hard to pick out
+            (the user, 2026-12-27). The dark fill is /80 so the ink holds over a white poster. */}
+        {clockLabel && (
+          <div
+            className={clsx(
+              'absolute bottom-2 left-2 z-40 flex items-center gap-1 whitespace-nowrap rounded px-2 py-1.5 text-xs font-bold tabular-nums leading-none shadow-lg',
+              expired || expiringSoon
+                ? 'bg-amber-400 text-stone-950'
+                : daysLeft !== null
+                  ? 'bg-black/80 text-amber-300'
+                  : 'bg-black/80 text-white',
+            )}
+          >
+            {(expired || daysLeft !== null) && (
+              <Hourglass className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+            )}
+            {clockLabel}
+          </div>
+        )}
+
         {/* Loading Skeleton */}
         {!isLoaded && !isError && (
           <div className="absolute inset-0 z-20 flex items-center justify-center animate-pulse bg-stone-100 dark:bg-dark-card">
@@ -271,74 +316,52 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
           className="pointer-events-none absolute inset-0 z-30 rounded-lg ring-1 ring-inset ring-black/10 dark:ring-white/10"
         />
 
+
+        {/* The score, once. It used to print here and again under the title, and it carried
+            a star, which reads as "out of five" on a scale that goes to ten. Suppressed
+            entirely where there is no score to show: a watchlist or in-progress entry has
+            point 0, and a card announcing "0" says something false about a film nobody has
+            rated yet. The treatment carries how the number stands against the rest of the
+            diary; the number itself is on screen either way, so the ramp is a second reading
+            of it rather than the only one. */}
+        {chip && (
+          <div
+            style={chip.style}
+            className={clsx(
+              'absolute top-2 right-2 z-30 py-0.5 rounded backdrop-blur-md shadow-lg border tabular-nums',
+              chip.className,
+            )}
+          >
+            {movie.point}
+          </div>
+        )}
+
+        {/* A season score, for a series with no entry score of its own. Deliberately not on
+            the SCORE_CHIP ramp: that ramp states where a number stands against RATED_POINTS,
+            and season scores are not in that population, so banding one would claim a
+            standing it does not have. It borrows mid's fill and ink instead, which is the
+            pair measured against a pure-white poster (5.6:1 for stone-200, against the 4.5:1
+            floor these sizes want). The season label rides at the same ink for that reason
+            and separates itself by size and weight, not by contrast. */}
+        {seasonScore && (
+          <div className="absolute top-2 right-2 z-30 flex items-baseline gap-1 py-0.5 px-2 rounded backdrop-blur-md shadow-lg border bg-black/65 text-stone-200 border-white/10">
+            <span className="text-[10px] font-normal tabular-nums">S{seasonScore.season}</span>
+            <span className="text-sm font-medium tabular-nums">{seasonScore.point}</span>
+          </div>
+        )}
       </div>
 
       {/* Content - Minimalist below card */}
       <div className="pt-3 flex flex-col gap-1">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex min-w-0 flex-col gap-1">
-            <h2 className="min-w-0 text-sm font-medium leading-snug transition-colors line-clamp-2 text-stone-800 group-hover:text-stone-950 dark:text-stone-200 dark:group-hover:text-white">
-              {movie.title}
-            </h2>
+        <h2 className="min-w-0 text-sm font-medium leading-snug transition-colors line-clamp-2 text-stone-800 group-hover:text-stone-950 dark:text-stone-200 dark:group-hover:text-white">
+          {movie.title}
+        </h2>
 
-            {/* Year and country, then whatever state the card has to report. The states are text
-                here rather than badges on the poster: a pill over the artwork covered the title
-                lettering of the poster under it. */}
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-stone-500 dark:text-stone-400">
-              {year && <span className="tabular-nums">{year}</span>}
-              {displayFlag && (
-                <span className="text-sm leading-none" title={movie.national}>{displayFlag}</span>
-              )}
-              {isNew && (
-                <span
-                  className="rounded px-1.5 py-1 font-bold leading-none text-white"
-                  style={{ backgroundColor: 'var(--accent-a-solid)' }}
-                >
-                  NEW
-                </span>
-              )}
-              {/* Amber is the clock's colour and nothing else's: outlined while the days count
-                  down, filled for the last week and once the time has run out. As plain grey text it
-                  was missed (the user, 2026-12-27). */}
-              {clockLabel && (
-                <span
-                  className={clsx(
-                    'inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1 font-semibold leading-none tabular-nums',
-                    expired || expiringSoon
-                      ? 'bg-amber-400 text-stone-950'
-                      : daysLeft !== null
-                        ? 'text-amber-800 ring-1 ring-inset ring-amber-600 dark:text-amber-300 dark:ring-amber-400/60'
-                        : 'bg-stone-200 text-stone-800 dark:bg-stone-800 dark:text-stone-200',
-                  )}
-                >
-                  {(expired || daysLeft !== null) && (
-                    <Hourglass className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                  )}
-                  {clockLabel}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Nothing at all where there is no score: an unrated entry has point 0, and a card
-              announcing "0" says something false about a film nobody has rated yet. */}
-          {score && (
-            <span
-              style={score.style}
-              className={clsx(SCORE_SIZE, score.className)}
-            >
-              {movie.point}
-            </span>
-          )}
-
-          {/* A season score, for a series with no entry score of its own. Off the SCORE_TEXT
-              ramp on purpose: that ramp states a standing in RATED_POINTS, and season scores
-              are not in that population. */}
-          {seasonScore && (
-            <span className={clsx(SCORE_SIZE, 'text-stone-700 dark:text-stone-300')}>
-              <span className="mr-1 font-sans text-xs font-semibold">S{seasonScore.season}</span>
-              {seasonScore.point}
-            </span>
+        {/* Year and country, separated by space rather than a middle dot. */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-stone-500 dark:text-stone-400">
+          {year && <span className="tabular-nums">{year}</span>}
+          {displayFlag && (
+            <span className="text-sm leading-none" title={movie.national}>{displayFlag}</span>
           )}
         </div>
 
