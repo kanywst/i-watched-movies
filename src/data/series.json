@@ -327,7 +327,8 @@
     "name": "Mean Girls",
     "films": [
       { "title": "Mean Girls", "year": 2004 },
-      { "title": "Mean Girls 2", "year": 2011 }
+      { "title": "Mean Girls 2", "year": 2011 },
+      { "title": "Mean Girls", "year": 2024 }
     ]
   },
   {
@@ -387,6 +388,7 @@
   {
     "name": "Ocean's",
     "films": [
+      { "title": "Ocean's 11", "year": 1960 },
       { "title": "Ocean's Eleven", "year": 2001 },
       { "title": "Ocean's Twelve", "year": 2004 },
       { "title": "Ocean's Thirteen", "year": 2007 },
@@ -632,8 +634,8 @@
   {
     "name": "Train to Busan",
     "films": [
-      { "title": "Seoul Station", "year": 2016 },
       { "title": "Train to Busan", "year": 2016 },
+      { "title": "Seoul Station", "year": 2016 },
       { "title": "Peninsula", "year": 2020 }
     ]
   },
@@ -675,7 +677,10 @@
       { "title": "A Close Shave", "year": 1995 },
       { "title": "Wallace & Gromit: The Curse of the Were-Rabbit", "year": 2005 },
       { "title": "A Matter of Loaf and Death", "year": 2008 },
-      { "title": "Wallace & Gromit: Vengeance Most Fowl", "year": 2024 }
+      { "title": "Shaun the Sheep Movie", "year": 2015 },
+      { "title": "A Shaun the Sheep Movie: Farmageddon", "year": 2019 },
+      { "title": "Wallace & Gromit: Vengeance Most Fowl", "year": 2024 },
+      { "title": "Shaun the Sheep: The Beast of Mossy Bottom", "year": 2026 }
     ]
   },
   {
