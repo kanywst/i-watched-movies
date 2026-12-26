@@ -5,8 +5,9 @@ import { Language, Movie, SeasonStatus } from '../types';
 import { LANGUAGE_OPTIONS } from '../constants';
 import { StreamingBadges } from './StreamingBadges';
 import { ShareButton } from './ShareButton';
+import { SeriesList } from './SeriesList';
 import { isWatched, isWatchlist } from '../partition';
-import { RATED_POINTS } from '../collections';
+import { RATED_POINTS, SERIES_BY_ID } from '../collections';
 import { bandOf, countRatedBelow, type ScoreBand } from '../scoreBand';
 import { tmdbResize, tmdbSrcSet } from '../tmdbImage';
 import { alternateTitles } from '../titles';
@@ -66,6 +67,8 @@ interface MovieDetailModalProps {
   lang: Language;
   setLanguage: (next: Language) => void;
   onClose: () => void;
+  /** Moves the dialog to another film of the same series. */
+  onOpenMovie: (movie: Movie) => void;
 }
 
 export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
@@ -73,6 +76,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
   lang,
   setLanguage,
   onClose,
+  onOpenMovie,
 }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -141,6 +145,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
   const releasedLabel = movie.release_date ? formatDate(movie.release_date) : null;
   const watchedLabel = movie.watch_date ? formatDate(movie.watch_date) : null;
   const seasons = movie.seasons ?? [];
+  const series = SERIES_BY_ID.get(movie.id);
   const daysLeft = daysToExpiry(movie, new Date());
   const droppedOn = movie.dropped_at ? formatDate(movie.dropped_at) : null;
   // The reason is the label and the date its value ("Expired December 25, 2026"). An entry
@@ -221,8 +226,10 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent dark:from-stone-900 opacity-90 md:hidden" />
         </div>
 
-        {/* Info Section */}
-        <div className="flex-1 p-8 md:p-12 flex flex-col gap-8 relative bg-white dark:bg-stone-900">
+        {/* Info Section. On desktop the whole column scrolls beside the poster. The summary block
+            used to be the part that scrolled, which let a long series list above it squeeze it
+            down to nothing. */}
+        <div className="flex-1 p-8 md:p-12 flex flex-col gap-8 relative md:overflow-y-auto custom-scrollbar bg-white dark:bg-stone-900">
           <div>
             {/* The score, set as the largest thing in the dialog. Everything else here comes
                 from TMDB and is true of the film for everyone; this number is the only piece
@@ -366,6 +373,10 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
               </div>
             )}
 
+            {series && (
+              <SeriesList series={series} currentId={movie.id} onOpenMovie={onOpenMovie} />
+            )}
+
             {movie.requested && isWatchlist(movie) && (
               <p className="mt-4 flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-white" style={{ backgroundColor: 'var(--accent-a-solid)' }}>
                 <Heart className="w-3 h-3 fill-white" strokeWidth={2.5} aria-hidden="true" />
@@ -376,7 +387,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
             <StreamingBadges movie={movie} variant="detail" />
           </div>
 
-          <div className="space-y-8 overflow-y-auto pr-2 custom-scrollbar">
+          <div className="space-y-8">
             {summary && (
               <div>
                 {/* The masthead carries the same switch, but the overlay sits on top of the

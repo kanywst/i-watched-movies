@@ -21,6 +21,8 @@ Eight tabs, each linkable through `?view=`. Filters, search, sort and the open f
 
 Summaries render in English with a JA switch (in the masthead and inside the detail view), kept in `localStorage` rather than the URL. `summary_ja` falls back to `summary` per film.
 
+A film that belongs to a series lists every film of it in the detail view, each with its own score, or "Not logged" for one with no entry. The lists are in `src/data/series.json`. Entries are matched by title and year, so a sequel logged later joins its series by itself.
+
 ## Add a movie
 
 Two paths.
