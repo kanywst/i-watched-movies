@@ -20,8 +20,8 @@ export const expiryLabel = (days: number): string =>
 
 /** Keep in step with DROP_REASONS in scripts/watchlist-expiry.js. */
 export const DROP_REASON_LABEL: Record<DropReason, { badge: string; detail: string }> = {
-  expired: { badge: 'Expired', detail: 'Expired, never watched' },
+  expired: { badge: 'Expired', detail: 'Expired' },
   quit: { badge: 'Quit', detail: 'Quit partway' },
-  cut: { badge: 'Cut', detail: 'Cut from the watchlist' },
+  cut: { badge: 'Cut', detail: 'Cut' },
   unavailable: { badge: 'Unavailable', detail: 'Left streaming' },
 };

@@ -142,12 +142,11 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
   const watchedLabel = movie.watch_date ? formatDate(movie.watch_date) : null;
   const seasons = movie.seasons ?? [];
   const daysLeft = daysToExpiry(movie, new Date());
-  const droppedLabel = [
-    movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].detail : null,
-    movie.dropped_at ? formatDate(movie.dropped_at) : null,
-  ]
-    .filter(Boolean)
-    .join(', ');
+  const droppedOn = movie.dropped_at ? formatDate(movie.dropped_at) : null;
+  // The reason is the label and the date its value ("Expired December 25, 2026"). An entry
+  // dropped before either was recorded shows nothing.
+  const dropTerm = movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].detail : 'Dropped';
+  const expiresLabel = movie.expires_at ? formatDate(movie.expires_at) : null;
 
   // Per movie, not per site, and the fallback runs both ways: the two fields are
   // independently optional in `Movie`, so whichever one an entry has is what gets shown
@@ -182,7 +181,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
           // Opaque enough to read on both surfaces it can land on: the dark poster at the
           // top of the mobile layout, and the white info panel it now shares a line with on
           // desktop, where bg-black/20 left a white glyph on pale grey.
-          className="absolute top-4 right-4 z-50 p-2 rounded-full bg-black/55 hover:bg-black/75 text-white transition-colors backdrop-blur-md border border-white/15"
+          className="absolute top-4 right-4 z-50 p-2 rounded-full bg-black/55 hover:bg-black/75 text-white transition-colors backdrop-blur-md border border-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
         >
           <X className="w-5 h-5" />
         </button>
@@ -197,7 +196,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
         {/* Image Section (Top on mobile, Left on desktop) */}
         <div
           style={posterStyle}
-          className="w-full md:w-2/5 h-64 md:h-auto relative shrink-0 bg-stone-100 dark:bg-stone-950"
+          className="w-full md:w-2/5 h-64 md:h-auto relative shrink-0 bg-stone-100 md:bg-stone-950 dark:bg-stone-950"
         >
           {/* Same split as the card: a throwaway width behind blur-3xl, and a poster sized
               for the panel it fills (2/5 of a max-w-4xl dialog, so ~360px, w780 covering a
@@ -207,7 +206,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
               src={tmdbResize(movie.cover_image, 'w154')}
               alt=""
               decoding="async"
-              className="w-full h-full object-cover blur-3xl scale-125 opacity-40 grayscale-[0.3]"
+              className="w-full h-full object-cover blur-3xl scale-125 opacity-40 grayscale-[0.3] md:opacity-80 md:grayscale-0"
             />
           </div>
           <img
@@ -215,9 +214,11 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
             srcSet={tmdbSrcSet(movie.cover_image, ['w342', 'w500', 'w780'])}
             sizes="(min-width: 768px) 40vw, 100vw"
             alt={movie.title}
-            className="relative z-10 w-full h-full object-contain md:object-cover p-4 md:p-0"
+            /* Contained on desktop too: the panel is as tall as the text beside it, and
+               `cover` cut the sides off the poster's title (KINGSMAN lost both ends). */
+            className="relative z-10 w-full h-full object-contain p-4 md:p-0"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-white dark:from-stone-900 dark:md:to-stone-900 opacity-90 md:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent dark:from-stone-900 opacity-90 md:hidden" />
         </div>
 
         {/* Info Section */}
@@ -227,9 +228,9 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
                 from TMDB and is true of the film for everyone; this number is the only piece
                 of the page that is the diarist's, and it was previously an inline run of
                 body text reading "8.8/10" behind a star, on a scale that goes to ten. The
-                denominator stays small under a rule: it is context, not a second figure. */}
+                denominator stays small beside it: it is context, not a second figure. */}
             {/* The denominator answers "out of what", which is the smaller question. The
-                line under it answers the one a 7.7 actually raises, since a scale nobody
+                line beside it answers the one a 7.7 actually raises, since a scale nobody
                 else uses only means something against the rest of the diary: half of these
                 ratings sit inside a single point of each other, so the same 7.7 reads as
                 middling here and would read as high almost anywhere else.
@@ -239,8 +240,8 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
                 supports one; the percentile splits ties, which is right for a band and would
                 be a false claim in this wording. */}
             {isWatched(movie) && (
-              <div className="mb-6">
-                <div className="inline-flex flex-col items-start leading-none">
+              <div className="mb-6 flex flex-wrap items-end gap-x-4 gap-y-2 pr-24">
+                <p className="flex items-baseline leading-none">
                   <span
                     style={SCORE_INK[scoreBand].style}
                     className={clsx(
@@ -250,12 +251,12 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
                   >
                     {movie.point}
                   </span>
-                  <span aria-hidden="true" className="mt-2.5 w-full border-t border-stone-300 dark:border-stone-700" />
-                  <span className="mt-1.5 text-sm tabular-nums text-stone-400 dark:text-stone-500">
-                    <span className="sr-only">out of </span>10
+                  <span className="ml-1.5 text-lg tabular-nums text-stone-500 dark:text-stone-400">
+                    <span aria-hidden="true">/</span>
+                    <span className="sr-only"> out of </span>10
                   </span>
-                </div>
-                <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
+                </p>
+                <p className="pb-1 text-sm text-stone-500 dark:text-stone-400">
                   Higher than{' '}
                   <span className="tabular-nums text-stone-700 dark:text-stone-300">
                     {countRatedBelow(RATED_POINTS, movie.point)}
@@ -307,16 +308,19 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
                   <dd className="tabular-nums text-stone-700 dark:text-stone-300">{watchedLabel}</dd>
                 </div>
               )}
-              {daysLeft !== null && (
+              {daysLeft !== null && expiresLabel && (
                 <div className="flex items-baseline gap-1.5">
-                  <dt>Watchlist</dt>
-                  <dd className="tabular-nums text-stone-700 dark:text-stone-300">{expiryLabel(daysLeft)}</dd>
+                  <dt>Expires</dt>
+                  <dd className="tabular-nums text-stone-700 dark:text-stone-300">
+                    {expiresLabel}
+                    {daysLeft > 0 && ` (${expiryLabel(daysLeft)})`}
+                  </dd>
                 </div>
               )}
-              {droppedLabel && (
+              {movie.dropped && droppedOn && (
                 <div className="flex items-baseline gap-1.5">
-                  <dt>Dropped</dt>
-                  <dd className="tabular-nums text-stone-700 dark:text-stone-300">{droppedLabel}</dd>
+                  <dt>{dropTerm}</dt>
+                  <dd className="tabular-nums text-stone-700 dark:text-stone-300">{droppedOn}</dd>
                 </div>
               )}
             </dl>
@@ -363,7 +367,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
             )}
 
             {movie.requested && isWatchlist(movie) && (
-              <p className="mt-1 inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-1 text-xs font-semibold text-white" style={{ backgroundColor: 'var(--accent-a-solid)' }}>
+              <p className="mt-4 flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-white" style={{ backgroundColor: 'var(--accent-a-solid)' }}>
                 <Heart className="w-3 h-3 fill-white" strokeWidth={2.5} aria-hidden="true" />
                 Requested
               </p>
