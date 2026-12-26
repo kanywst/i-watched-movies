@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image as ImageIcon, Medal, Award, Crown, Heart } from 'lucide-react';
+import { Image as ImageIcon, Medal, Award, Crown, Heart, Hourglass } from 'lucide-react';
 import { Movie } from '../types';
 import { clsx } from 'clsx';
 import { COUNTRY_FLAGS, EXPIRY_URGENT_DAYS } from '../constants';
@@ -20,7 +20,7 @@ const CARD_SIZES =
 
 /**
  * The score's ink, by where it stands in the diary (src/scoreBand.ts). One ramp of presence,
- * not a traffic light: weight and contrast climb with the score and the accent is spent on the
+ * not a traffic light: contrast climbs with the score and the accent is spent on the
  * top band, so a grid reads as a spread at a glance.
  *
  * It prints under the poster, not on it. As a chip on the artwork it sat on the title lettering
@@ -28,11 +28,15 @@ const CARD_SIZES =
  * (looked at 2026-12-27). Every step has to clear 4.5:1 on the page ground of its theme.
  */
 const SCORE_TEXT: Record<ScoreBand, { className: string; style?: React.CSSProperties }> = {
-  low: { className: 'font-normal text-stone-500 dark:text-stone-400' },
-  mid: { className: 'font-medium text-stone-600 dark:text-stone-300' },
-  high: { className: 'font-bold text-stone-900 dark:text-stone-50' },
-  top: { className: 'font-bold', style: { color: 'var(--accent-a-ink)' } },
+  low: { className: 'text-stone-500 dark:text-stone-400' },
+  mid: { className: 'text-stone-700 dark:text-stone-300' },
+  high: { className: 'text-stone-950 dark:text-white' },
+  top: { className: '', style: { color: 'var(--accent-a-ink)' } },
 };
+
+/** Big enough to be read across the grid: at 16px it was lost beside the title. */
+const SCORE_SIZE =
+  'shrink-0 font-wordmark text-[26px] sm:text-3xl font-extrabold leading-none tracking-tight tabular-nums';
 
 interface MovieCardProps {
   movie: Movie;
@@ -85,6 +89,7 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
   // One slot for both ends of the clock: the countdown on the watchlist, then the reason on
   // Dropped. An entry dropped before reasons were recorded has none and shows nothing.
   const expiringSoon = daysLeft !== null && daysLeft <= EXPIRY_URGENT_DAYS;
+  const expired = Boolean(movie.dropped) && movie.drop_reason === 'expired';
   const dropBadge = movie.dropped && movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].badge : null;
   const clockLabel = daysLeft !== null ? expiryLabel(daysLeft) : dropBadge;
   const score = hasScore ? SCORE_TEXT[bandOf(RATED_POINTS, movie.point)] : null;
@@ -246,6 +251,8 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
               onError={() => setIsError(true)}
               className={clsx(
                 'relative z-10 w-full h-full transition-all duration-700 ease-out',
+                // The film that ran out of time loses its colour, and gets it back on hover.
+                expired && 'grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0',
                 isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95',
                 isPortrait
                   ? 'object-cover group-hover:scale-105'
@@ -269,16 +276,56 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
       {/* Content - Minimalist below card */}
       <div className="pt-3 flex flex-col gap-1">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="min-w-0 text-sm font-medium leading-snug transition-colors line-clamp-2 text-stone-800 group-hover:text-stone-950 dark:text-stone-200 dark:group-hover:text-white">
-            {movie.title}
-          </h2>
+          <div className="flex min-w-0 flex-col gap-1">
+            <h2 className="min-w-0 text-sm font-medium leading-snug transition-colors line-clamp-2 text-stone-800 group-hover:text-stone-950 dark:text-stone-200 dark:group-hover:text-white">
+              {movie.title}
+            </h2>
+
+            {/* Year and country, then whatever state the card has to report. The states are text
+                here rather than badges on the poster: a pill over the artwork covered the title
+                lettering of the poster under it. */}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-stone-500 dark:text-stone-400">
+              {year && <span className="tabular-nums">{year}</span>}
+              {displayFlag && (
+                <span className="text-sm leading-none" title={movie.national}>{displayFlag}</span>
+              )}
+              {isNew && (
+                <span
+                  className="rounded px-1.5 py-1 font-bold leading-none text-white"
+                  style={{ backgroundColor: 'var(--accent-a-solid)' }}
+                >
+                  NEW
+                </span>
+              )}
+              {/* Amber is the clock's colour and nothing else's: outlined while the days count
+                  down, filled for the last week and once the time has run out. As plain grey text it
+                  was missed (the user, 2026-12-27). */}
+              {clockLabel && (
+                <span
+                  className={clsx(
+                    'inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1 font-semibold leading-none tabular-nums',
+                    expired || expiringSoon
+                      ? 'bg-amber-400 text-stone-950'
+                      : daysLeft !== null
+                        ? 'text-amber-800 ring-1 ring-inset ring-amber-600 dark:text-amber-300 dark:ring-amber-400/60'
+                        : 'bg-stone-200 text-stone-800 dark:bg-stone-800 dark:text-stone-200',
+                  )}
+                >
+                  {(expired || daysLeft !== null) && (
+                    <Hourglass className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                  )}
+                  {clockLabel}
+                </span>
+              )}
+            </div>
+          </div>
 
           {/* Nothing at all where there is no score: an unrated entry has point 0, and a card
               announcing "0" says something false about a film nobody has rated yet. */}
           {score && (
             <span
               style={score.style}
-              className={clsx('shrink-0 text-base leading-[1.2] tabular-nums', score.className)}
+              className={clsx(SCORE_SIZE, score.className)}
             >
               {movie.point}
             </span>
@@ -288,34 +335,9 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
               ramp on purpose: that ramp states a standing in RATED_POINTS, and season scores
               are not in that population. */}
           {seasonScore && (
-            <span className="shrink-0 text-base font-medium leading-[1.2] tabular-nums text-stone-600 dark:text-stone-300">
-              <span className="mr-1 text-xs font-normal">S{seasonScore.season}</span>
+            <span className={clsx(SCORE_SIZE, 'text-stone-700 dark:text-stone-300')}>
+              <span className="mr-1 font-sans text-xs font-semibold">S{seasonScore.season}</span>
               {seasonScore.point}
-            </span>
-          )}
-        </div>
-
-        {/* Year and country, then whatever state the card has to report. The states are text
-            here rather than badges on the poster: "Expired" is the same word on card after card
-            in Dropped, and a dark pill over the artwork made it louder than the film. */}
-        <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
-          {year && <span className="tabular-nums">{year}</span>}
-          {displayFlag && (
-            <span className="text-sm leading-none" title={movie.national}>{displayFlag}</span>
-          )}
-          {isNew && (
-            <span className="ml-auto font-semibold text-stone-700 dark:text-stone-200">New</span>
-          )}
-          {clockLabel && (
-            <span
-              className={clsx(
-                'ml-auto whitespace-nowrap tabular-nums',
-                daysLeft !== null && 'font-semibold',
-                daysLeft !== null && !expiringSoon && 'text-stone-700 dark:text-stone-200',
-              )}
-              style={expiringSoon ? { color: 'var(--accent-a-ink)' } : undefined}
-            >
-              {clockLabel}
             </span>
           )}
         </div>
