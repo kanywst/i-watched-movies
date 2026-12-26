@@ -38,8 +38,8 @@ describe('viewSpec', () => {
     expect(viewSpec('dropped').source).toBe('dropped');
   });
 
-  it('hides the Top and Stats tab counts, which would only repeat the Watched tab', () => {
-    expect(VIEW_SPECS.filter(s => !s.showCount).map(s => s.key)).toEqual(['top', 'stats']);
+  it('hides the Top, History and Stats tab counts, which would only repeat the Watched tab', () => {
+    expect(VIEW_SPECS.filter(s => !s.showCount).map(s => s.key)).toEqual(['top', 'history', 'stats']);
   });
 
   // The podium is the front page: a bare URL (no ?view=) and any unknown view land on it,

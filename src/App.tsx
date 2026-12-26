@@ -20,18 +20,16 @@ import { computeStats, computeWatchlistStats } from './stats';
 import { computeActivity } from './activity';
 import {
   ALL_MOVIES,
-  DROPPED_GENRE_COUNT,
+  EXPIRED_COUNT,
   DROPPED_MOVIES,
   HISTORY_MOVIES,
   MOVIE_RANKS,
   getRecommendOrder,
   PODIUM,
-  SEEN_GENRE_COUNT,
   SEEN_MOVIES,
   TAB_COUNTS,
   WATCHED_GENRE_COUNT,
   WATCHED_MOVIES,
-  WATCHING_GENRE_COUNT,
   WATCHING_MOVIES,
   WATCHLIST_MOVIES,
 } from './collections';
@@ -73,6 +71,9 @@ interface HeaderStat {
   value: React.ReactNode;
   label: string;
 }
+
+/** "0 upcoming" is not worth a line in the masthead. */
+const nonZero = (items: HeaderStat[]): HeaderStat[] => items.filter(s => s.value !== 0);
 
 const URL_SPECS = {
   view: urlParams.string(DEFAULT_VIEW),
@@ -196,14 +197,15 @@ const App: React.FC = () => {
           { value: stats.averagePoint.toFixed(1), label: 'avg score' },
           { value: stats.thisYearCount, label: `in ${stats.currentYear}` },
         ];
+      // Nothing to say that the tab's own count and the genre filter do not already.
       case 'watching':
-        return [{ value: WATCHING_GENRE_COUNT, label: 'genres' }];
       case 'seen':
-        return [{ value: SEEN_GENRE_COUNT, label: 'genres' }];
+        return [];
       case 'dropped':
-        return [{ value: DROPPED_GENRE_COUNT, label: 'genres' }];
+        return nonZero([{ value: EXPIRED_COUNT, label: 'expired unwatched' }]);
+      // The panel opens on its own row of figures, "in the last year" first among them.
       case 'history':
-        return [{ value: activity.total, label: 'in the last year' }];
+        return [];
       // Deliberately read off `stats` rather than the taste profile: the profile's `total`
       // and `baseline` are the same count and mean over the same list, and its `genres` has
       // one entry per distinct tag, so the header needs none of taste.ts. (The module is in
@@ -216,12 +218,12 @@ const App: React.FC = () => {
           { value: WATCHED_GENRE_COUNT, label: 'genres' },
         ];
       case 'watchlist':
-        return [
+        return nonZero([
+          { value: watchlistStats.expiring, label: 'expiring soon' },
           { value: watchlistStats.upcoming, label: 'upcoming' },
-          { value: watchlistStats.genres, label: 'genres' },
-        ];
+        ]);
     }
-  }, [view, stats, activity, watchlistStats]);
+  }, [view, stats, watchlistStats]);
 
   const filteredMovies = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -307,11 +309,23 @@ const App: React.FC = () => {
     clearAfter(transition, setTransitioningId);
   }, [setUrlState, urlState.selected]);
 
+  // Keeps the current tab in sight in the scrolling strip, for a link straight to Stats as much
+  // as for a tap. scrollLeft rather than scrollIntoView, which would move the page as well.
+  const tabStripRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const strip = tabStripRef.current;
+    const tab = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!strip || !tab) return;
+    const s = strip.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    strip.scrollLeft += t.left + t.width / 2 - (s.left + s.width / 2);
+  }, [view]);
+
   const [theme, toggleTheme] = useTheme();
   const [lang, setLanguage] = useLanguage();
 
   return (
-    <div className="min-h-screen p-6 md:p-12 max-w-7xl mx-auto">
+    <div className="min-h-screen p-4 sm:p-6 md:p-12 max-w-7xl mx-auto">
       {/* Header. One band, not a masthead block: a past version (eyebrow label, 112px
           avatar, 60px two-line heading, 48px counter row) pushed the first poster 633px
           down a 600px viewport, so the page opened on chrome and no films. The band is
@@ -338,7 +352,7 @@ const App: React.FC = () => {
 
         {/* Not `justify-between`: at 1280px that leaves a void down the middle. The
             counters follow the title; only the theme switch is pushed out, via `ml-auto`. */}
-        <div className="relative flex flex-wrap items-center gap-x-5 gap-y-3 px-5 py-8 sm:px-7 sm:py-12">
+        <div className="relative flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-5 sm:gap-x-5 sm:px-7 sm:py-12">
           {/* White hairline, not an accent: the avatar is an illustration on a near-white
               ground and needs an edge against the artwork behind it. */}
           <a
@@ -355,29 +369,31 @@ const App: React.FC = () => {
               width={60}
               height={60}
               alt={`${CONFIG.USER_NAME} on GitHub`}
-              className="block h-[60px] w-[60px] rounded-full"
+              className="block h-11 w-11 sm:h-[60px] sm:w-[60px] rounded-full"
             />
           </a>
           {/* The one coloured word on the page. */}
           {/* A plain link to the bare page, not a state reset: a full load lands on the
               default view with no query, and middle-click / copy link work as on any site. */}
-          <h1 className="font-wordmark font-extrabold leading-[1.15] sm:leading-none tracking-[-0.025em] text-[22px] sm:text-[32px] md:text-[38px] text-stone-50">
+          <h1 className="font-wordmark font-extrabold leading-[1.15] sm:leading-none tracking-[-0.025em] basis-[calc(100%-4rem)] sm:basis-auto text-[21px] sm:text-[32px] md:text-[38px] text-stone-50">
             <a href="./" className="transition-opacity hover:opacity-85">
               The Movies{' '}
               <span style={{ color: 'var(--accent-a)' }}>{CONFIG.USER_NAME}</span> Watched
             </a>
           </h1>
 
-          <dl className="flex flex-wrap items-baseline gap-x-5 gap-y-1 sm:gap-x-6">
-            {headerStats.map(s => (
-              <div key={s.label} className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <dd className="text-[17px] font-semibold tabular-nums text-stone-50">
-                  {s.value}
-                </dd>
-                <dt className="text-xs text-stone-300">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
+          {headerStats.length > 0 && (
+            <dl className="flex flex-wrap items-baseline gap-x-5 gap-y-1 sm:gap-x-6">
+              {headerStats.map(s => (
+                <div key={s.label} className="flex items-baseline gap-1.5 whitespace-nowrap">
+                  <dd className="text-[17px] font-semibold tabular-nums text-stone-50">
+                    {s.value}
+                  </dd>
+                  <dt className="text-xs text-stone-300">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
 
           {/* In the header rather than floating over the page. Fixed at top-right they
               overlapped this very row, and both are switches you reach for once. */}
@@ -388,7 +404,7 @@ const App: React.FC = () => {
             <div
               role="group"
               aria-label="Summary language"
-              className="flex items-center rounded-full p-0.5 bg-white/10"
+              className="flex items-center rounded-full p-0.5 bg-black/70 ring-1 ring-inset ring-white/15"
             >
               {LANGUAGE_OPTIONS.map(o => (
                 <button
@@ -413,7 +429,7 @@ const App: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 rounded-full transition-colors text-stone-300 hover:bg-white/10 hover:text-stone-50"
+              className="p-2 rounded-full transition-colors bg-black/70 ring-1 ring-inset ring-white/15 text-stone-200 hover:bg-black/85 hover:text-stone-50"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -422,19 +438,25 @@ const App: React.FC = () => {
       </header>
 
       {/* View Toggle */}
-      {/* Wraps rather than overflowing: seven tabs are wider than a phone viewport, and a
-          horizontal overflow here scrolls the whole page. */}
-      <div className="flex flex-wrap gap-1 mb-6 p-1 rounded-3xl md:rounded-full w-fit max-w-full bg-stone-100 border border-stone-200 dark:bg-white/5 dark:border-white/5">
-        {VIEW_SPECS.map(s => (
-          <ViewTab
-            key={s.key}
-            active={view === s.key}
-            onClick={() => switchView(s.key)}
-            icon={s.icon}
-            label={s.label}
-            count={s.showCount ? TAB_COUNTS[s.key] : undefined}
-          />
-        ))}
+      {/* One row at every width. It used to wrap, which on a phone was four ragged lines and
+          165px between the masthead and the first poster; now the strip scrolls sideways inside
+          itself, bled to the screen edges so a cut-off tab says there is more. */}
+      <div
+        ref={tabStripRef}
+        className="no-scrollbar -mx-4 mb-5 overflow-x-auto px-4 sm:-mx-6 sm:mb-6 sm:px-6 md:-mx-12 md:px-12"
+      >
+        <div className="flex w-max gap-1 p-1 rounded-full bg-stone-100 border border-stone-200 dark:bg-white/5 dark:border-white/5">
+          {VIEW_SPECS.map(s => (
+            <ViewTab
+              key={s.key}
+              active={view === s.key}
+              onClick={() => switchView(s.key)}
+              icon={s.icon}
+              label={s.label}
+              count={s.showCount ? TAB_COUNTS[s.key] : undefined}
+            />
+          ))}
+        </div>
       </div>
 
       {view === 'top' ? (
@@ -487,7 +509,7 @@ const App: React.FC = () => {
           />
 
           {/* Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-10">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10">
             {filteredMovies.map((movie, index) => (
               <MovieCard
                 key={movie.id}
@@ -630,18 +652,20 @@ interface ViewTabProps {
 
 const ViewTab: React.FC<ViewTabProps> = ({ active, onClick, icon: Icon, label, count }) => (
   <button
+    type="button"
     onClick={onClick}
+    aria-current={active ? 'page' : undefined}
     className={clsx(
-      'flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all',
+      'flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium transition-all',
       active
         ? 'bg-stone-900 text-stone-50 shadow-sm dark:bg-stone-100 dark:text-stone-900'
-        : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200',
+        : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200',
     )}
   >
     <Icon className="w-4 h-4" />
     <span>{label}</span>
     {count !== undefined && (
-      <span className={clsx('text-xs', active ? 'text-stone-300 dark:text-stone-500' : 'text-stone-400 dark:text-stone-600')}>{count}</span>
+      <span className={clsx('text-xs', 'tabular-nums', active ? 'text-stone-300 dark:text-stone-600' : 'text-stone-500 dark:text-stone-400')}>{count}</span>
     )}
   </button>
 );

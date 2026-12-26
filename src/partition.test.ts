@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { countGenres, countLogged, partitionMovies } from './partition';
+import { countGenres, partitionMovies } from './partition';
 import type { Movie } from './types';
 
 const make = (overrides: Partial<Movie>): Movie => ({
@@ -87,18 +87,6 @@ describe('partitionMovies', () => {
       dropped: [],
       history: [],
     });
-  });
-});
-
-describe('countLogged', () => {
-  it('counts only entries with a usable watch_date', () => {
-    expect(
-      countLogged([
-        make({ watch_date: '2025-01-01' }),
-        make({ watch_date: '' }),
-        make({ watch_date: 'not-a-date' }),
-      ]),
-    ).toBe(1);
   });
 });
 

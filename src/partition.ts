@@ -1,5 +1,4 @@
 import type { Movie } from './types';
-import { isValidWatchDate } from './activity';
 
 /**
  * The rules that split the diary into its five states, kept separate from the data they
@@ -59,13 +58,6 @@ export function partitionMovies(movies: Movie[]): MoviePartitions {
     history: movies.filter(isHistory),
   };
 }
-
-/**
- * History entries with a usable watch_date. Watchlist entries legitimately carry an empty
- * one, and this is the figure the History tab badge shows, so it cannot be a list length.
- */
-export const countLogged = (movies: Movie[]): number =>
-  movies.filter(m => isValidWatchDate(m.watch_date)).length;
 
 export const countGenres = (movies: Movie[]): number =>
   new Set(movies.flatMap(m => m.tags)).size;

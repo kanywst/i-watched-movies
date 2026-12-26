@@ -1,6 +1,6 @@
 import moviesData from './data/movies.json';
 import type { Movie, View } from './types';
-import { countGenres, countLogged, partitionMovies } from './partition';
+import { countGenres, partitionMovies } from './partition';
 import { buildRatedPoints } from './scoreBand';
 import { podiumSteps, rankById } from './podium';
 import { RANK_LIMIT } from './constants';
@@ -27,10 +27,7 @@ export const SEEN_MOVIES = PARTITIONS.seen;
 export const DROPPED_MOVIES = PARTITIONS.dropped;
 export const HISTORY_MOVIES = PARTITIONS.history;
 
-export const HISTORY_COUNT = countLogged(HISTORY_MOVIES);
-export const SEEN_GENRE_COUNT = countGenres(SEEN_MOVIES);
-export const WATCHING_GENRE_COUNT = countGenres(WATCHING_MOVIES);
-export const DROPPED_GENRE_COUNT = countGenres(DROPPED_MOVIES);
+export const EXPIRED_COUNT = DROPPED_MOVIES.filter(m => m.drop_reason === 'expired').length;
 // The Stats header's "Genres" figure. Equal to `computeTasteProfile(WATCHED_MOVIES).genres
 // .length` (buildAffinities emits one entry per distinct tag), computed here so App can
 // build that header without importing taste.ts, which lives behind the lazy TastePanel.
@@ -49,9 +46,8 @@ export const WATCHED_GENRE_COUNT = countGenres(WATCHED_MOVIES);
 export const RATED_POINTS = buildRatedPoints(WATCHED_MOVIES);
 
 /**
- * Tab badge counts. History counts entries with a usable watch_date rather than the raw list
- * length, and Stats deliberately shows none (its figure would only repeat Watched's), so
- * this cannot be read off the source lists alone.
+ * Tab badge counts. Top, History and Stats show none (`showCount` in src/views.ts): each is the
+ * watched films again, so a figure there would only repeat Watched's.
  */
 export const TAB_COUNTS: Record<View, number> = {
   top: 0,
@@ -60,7 +56,7 @@ export const TAB_COUNTS: Record<View, number> = {
   watchlist: WATCHLIST_MOVIES.length,
   seen: SEEN_MOVIES.length,
   dropped: DROPPED_MOVIES.length,
-  history: HISTORY_COUNT,
+  history: 0,
   stats: 0,
 };
 

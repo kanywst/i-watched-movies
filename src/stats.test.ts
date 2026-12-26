@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStats } from './stats';
+import { computeStats, computeWatchlistStats } from './stats';
 import type { Movie } from './types';
 
 const make = (overrides: Partial<Movie>): Movie => ({
@@ -47,5 +47,17 @@ describe('computeStats', () => {
       make({ id: 'c', watch_date: '2026-01-01' }),
     ];
     expect(computeStats(movies, new Date('2026-05-02')).thisYearCount).toBe(1);
+  });
+});
+
+describe('computeWatchlistStats', () => {
+  it('counts unreleased films and those inside the expiry countdown', () => {
+    const now = new Date('2026-05-02T00:00:00.000Z');
+    const movies = [
+      make({ release_date: '2026-06-01', expires_at: null }),
+      make({ expires_at: '2026-05-10T00:00:00.000Z' }),
+      make({ expires_at: '2026-07-01T00:00:00.000Z' }),
+    ];
+    expect(computeWatchlistStats(movies, now)).toEqual({ upcoming: 1, expiring: 1 });
   });
 });

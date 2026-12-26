@@ -1,4 +1,5 @@
 import type { Movie } from './types';
+import { daysToExpiry } from './expiry';
 
 export interface MovieStats {
   total: number;
@@ -31,16 +32,17 @@ export function computeStats(movies: Movie[], now: Date = new Date()): MovieStat
 
 export interface WatchlistStats {
   upcoming: number;
-  genres: number;
+  /** Entries inside the countdown window, i.e. the cards that say "N days left". */
+  expiring: number;
 }
 
 export function computeWatchlistStats(movies: Movie[], now: Date = new Date()): WatchlistStats {
   const nowMs = now.getTime();
   let upcoming = 0;
-  const genres = new Set<string>();
+  let expiring = 0;
   for (const m of movies) {
     if (m.release_date && new Date(m.release_date).getTime() > nowMs) upcoming += 1;
-    m.tags.forEach(t => genres.add(t));
+    if (daysToExpiry(m, now) !== null) expiring += 1;
   }
-  return { upcoming, genres: genres.size };
+  return { upcoming, expiring };
 }

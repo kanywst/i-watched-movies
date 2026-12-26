@@ -20,8 +20,8 @@ export interface ViewSpec {
    */
   source: 'watched' | 'watching' | 'watchlist' | 'seen' | 'dropped' | null;
   /**
-   * Whether the tab shows a count. Top and Stats have none because their figure would only
-   * repeat the Watched tab's.
+   * Whether the tab shows a count. Top, History and Stats have none because their figure
+   * would only repeat the Watched tab's.
    */
   showCount: boolean;
   /**
@@ -44,7 +44,7 @@ export const VIEW_SPECS: ViewSpec[] = [
   { key: 'watchlist', label: 'Watchlist', icon: Bookmark, source: 'watchlist', showCount: true, defaultSort: 'recommended' },
   { key: 'seen', label: 'Seen', icon: Check, source: 'seen', showCount: true, defaultSort: 'added_desc' },
   { key: 'dropped', label: 'Dropped', icon: CircleSlash, source: 'dropped', showCount: true, defaultSort: 'dropped_desc' },
-  { key: 'history', label: 'History', icon: Activity, source: null, showCount: true, defaultSort: 'watch_date_desc' },
+  { key: 'history', label: 'History', icon: Activity, source: null, showCount: false, defaultSort: 'watch_date_desc' },
   { key: 'stats', label: 'Stats', icon: ChartColumn, source: null, showCount: false, defaultSort: 'watch_date_desc' },
 ];
 
