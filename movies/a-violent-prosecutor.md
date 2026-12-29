@@ -3,6 +3,9 @@ title: '검사외전'
 title_en: 'A Violent Prosecutor'
 title_ja: '華麗なるリベンジ'
 published: false
+dropped: true
+drop_reason: 'cut'
+dropped_at: '2026-12-29T14:23:51.042Z'
 tags:
   - 'Crime'
   - 'Comedy'
@@ -12,7 +15,6 @@ streaming:
   - 'Prime Video'
   - 'Hulu'
 checked: '2026-12'
-recommend_rank: 8
 cover_image: 'https://image.tmdb.org/t/p/original/pA4MoUac4jlCbASIvkzB0YZ2RWu.jpg'
 release_date: '2016-02-03'
 summary: 'A hot-tempered prosecutor is framed for the death of a suspect during interrogation and sent to prison. Inside he meets a smooth-talking con man and gets him released so he can track down the people who set him up.'
