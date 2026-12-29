@@ -2,6 +2,9 @@
 title: 'Just Like Heaven'
 title_ja: '恋人はゴースト'
 published: false
+dropped: true
+drop_reason: 'cut'
+dropped_at: '2026-12-29T14:23:49.721Z'
 tags:
   - 'Comedy'
   - 'Romance'
