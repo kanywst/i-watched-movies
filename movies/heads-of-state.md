@@ -2,6 +2,9 @@
 title: 'Heads of State'
 title_ja: 'ヘッド・オブ・ステイト'
 published: false
+dropped: true
+drop_reason: 'cut'
+dropped_at: '2026-12-29T14:24:01.886Z'
 tags:
   - 'Action'
   - 'Comedy'
@@ -10,7 +13,6 @@ national: 'USA'
 streaming:
   - 'Prime Video'
 checked: '2026-12'
-recommend_rank: 1
 cover_image: 'https://image.tmdb.org/t/p/original/lVgE5oLzf7ABmzyASEVcjYyHI41.jpg'
 release_date: '2025-07-02'
 summary: 'The US President and the UK Prime Minister cannot stand each other, but when a powerful enemy targets them both they have to go on the run together and stop a global conspiracy.'
