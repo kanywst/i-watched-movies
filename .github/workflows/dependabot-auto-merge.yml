@@ -10,6 +10,7 @@ on:
     types: [completed]
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -45,3 +46,5 @@ jobs:
           fi
           gh pr review "$NUMBER" --approve
           gh pr merge "$NUMBER" --squash
+          # A merge made with GITHUB_TOKEN starts no workflows, so start the deploy here.
+          gh workflow run pages.yml --ref main
