@@ -2,6 +2,9 @@
 title: '神さまの言うとおり'
 title_en: 'As the Gods Will'
 published: false
+dropped: true
+drop_reason: 'cut'
+dropped_at: '2026-12-29T14:23:48.809Z'
 tags:
   - 'Horror'
   - 'Thriller'
