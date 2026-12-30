@@ -7,9 +7,9 @@ import huluLogo from './assets/streaming/hulu.svg';
 
 export const RANK_LIMIT = 3;
 export const NEW_LIMIT = 2;
-// A watchlist card starts counting down this many days before it expires. The expiry itself
-// is WATCHLIST_EXPIRY_DAYS in scripts/watchlist-expiry.js.
-export const EXPIRY_WARNING_DAYS = 20;
+// A card starts counting down this many days before it expires: the last third of the time it
+// gets on either list. The expiries are in scripts/watchlist-expiry.js.
+export const EXPIRY_WARNING_DAYS = { watchlist: 20, watching: 10 };
 // Inside this many days the countdown takes the accent.
 export const EXPIRY_URGENT_DAYS = 7;
 // How many tied films a podium step names before folding the rest into "and N more", from

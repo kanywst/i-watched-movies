@@ -32,7 +32,9 @@ export const SEEN_MOVIES = PARTITIONS.seen;
 export const DROPPED_MOVIES = PARTITIONS.dropped;
 export const HISTORY_MOVIES = PARTITIONS.history;
 
-export const EXPIRED_COUNT = DROPPED_MOVIES.filter(m => m.drop_reason === 'expired').length;
+const EXPIRED = DROPPED_MOVIES.filter(m => m.drop_reason === 'expired');
+export const EXPIRED_UNFINISHED_COUNT = EXPIRED.filter(m => m.dropped_from === 'watching').length;
+export const EXPIRED_UNWATCHED_COUNT = EXPIRED.length - EXPIRED_UNFINISHED_COUNT;
 // The Stats header's "Genres" figure. Equal to `computeTasteProfile(WATCHED_MOVIES).genres
 // .length` (buildAffinities emits one entry per distinct tag), computed here so App can
 // build that header without importing taste.ts, which lives behind the lazy TastePanel.

@@ -20,7 +20,8 @@ import { computeStats, computeWatchlistStats } from './stats';
 import { computeActivity } from './activity';
 import {
   ALL_MOVIES,
-  EXPIRED_COUNT,
+  EXPIRED_UNFINISHED_COUNT,
+  EXPIRED_UNWATCHED_COUNT,
   DROPPED_MOVIES,
   HISTORY_MOVIES,
   MOVIE_RANKS,
@@ -202,7 +203,10 @@ const App: React.FC = () => {
       case 'seen':
         return [];
       case 'dropped':
-        return nonZero([{ value: EXPIRED_COUNT, label: 'expired unwatched' }]);
+        return nonZero([
+          { value: EXPIRED_UNWATCHED_COUNT, label: 'expired unwatched' },
+          { value: EXPIRED_UNFINISHED_COUNT, label: 'expired unfinished' },
+        ]);
       // The panel opens on its own row of figures, "in the last year" first among them.
       case 'history':
         return [];

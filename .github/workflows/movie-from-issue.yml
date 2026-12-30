@@ -101,8 +101,8 @@ jobs:
         run: |
           git fetch --quiet origin main
           if git cat-file -e "origin/main:$PATH_FILE" 2>/dev/null; then
-            git show "origin/main:$PATH_FILE" | grep -vE '^(added|dropped_at|listed_at):' > "$RUNNER_TEMP/on-main.md"
-            grep -vE '^(added|dropped_at|listed_at):' "$PATH_FILE" > "$RUNNER_TEMP/built.md"
+            git show "origin/main:$PATH_FILE" | grep -vE '^(added|dropped_at|listed_at|progress_at):' > "$RUNNER_TEMP/on-main.md"
+            grep -vE '^(added|dropped_at|listed_at|progress_at):' "$PATH_FILE" > "$RUNNER_TEMP/built.md"
           fi
           if [ -f "$RUNNER_TEMP/on-main.md" ] && cmp -s "$RUNNER_TEMP/on-main.md" "$RUNNER_TEMP/built.md"; then
             echo "landed=true" >> "$GITHUB_OUTPUT"
