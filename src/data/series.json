@@ -632,6 +632,13 @@
     ]
   },
   {
+    "name": "The Sting",
+    "films": [
+      { "title": "The Sting", "year": 1973 },
+      { "title": "The Sting II", "year": 1983 }
+    ]
+  },
+  {
     "name": "Top Gun",
     "films": [
       { "title": "Top Gun", "year": 1986 },
