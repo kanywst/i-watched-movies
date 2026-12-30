@@ -46,11 +46,14 @@ const time = (value) => (value ? new Date(value).getTime() : NaN);
 
 /** What the clock counts from and for how long, or null for an entry that never expires. */
 function clockOf(m) {
+  // An entry with a score, its own or a season's, was watched and rated: a rated series picked
+  // up again for a new season, or one queued for later. Giving up on it is logged by hand
+  // (List = Watched), not by dropping it. A blank point reads as 0 from parseMovie.
+  const scored =
+    m.point > 0 || (m.seasons || []).some((s) => s.point !== null && s.point !== undefined);
+  if (scored) return null;
   if (isWatchlist(m)) return { from: m.listed_at || m.added, days: WATCHLIST_EXPIRY_DAYS };
-  // A series with a scored season was watched and rated, so giving up on it is a decision to
-  // log by hand (List = Watched with a score), not something to drop.
-  const scored = (m.seasons || []).some((s) => s.point !== null && s.point !== undefined);
-  if (isWatching(m) && !scored) return { from: m.progress_at, days: IN_PROGRESS_EXPIRY_DAYS };
+  if (isWatching(m)) return { from: m.progress_at, days: IN_PROGRESS_EXPIRY_DAYS };
   return null;
 }
 

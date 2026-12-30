@@ -5,7 +5,7 @@
 //   node scripts/expire-watchlist.js --apply    write the files
 import fs from 'fs';
 import path from 'path';
-import { formatFile, readExisting } from './build-movie-from-issue.js';
+import { closeSeasons, formatFile, readExisting } from './build-movie-from-issue.js';
 import { entryExpiry, entryState } from './watchlist-expiry.js';
 
 function expireEntry(movie, now) {
@@ -19,6 +19,7 @@ function expireEntry(movie, now) {
     dropped_at: now.toISOString(),
     dropped_from: entryState(movie),
     progress_at: '',
+    seasons: closeSeasons(movie.seasons),
     recommend_rank: null,
     snooze_until: '',
   };

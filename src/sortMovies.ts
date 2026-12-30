@@ -26,7 +26,7 @@ export function sortMovies(
       return sorted.sort((a, b) => dateValue(b.added ?? '') - dateValue(a.added ?? ''));
     case 'added_asc':
       return sorted.sort((a, b) => dateValue(a.added ?? '') - dateValue(b.added ?? ''));
-    // Everything dropped before the date was recorded ties at 0, so `added` orders that tail.
+    // A batch expired by one run shares its date, so `added` orders it.
     case 'dropped_desc':
       return sorted.sort(
         (a, b) =>

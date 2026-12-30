@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { buildMovie, formatFile, mergeMovie, parseIssueBody, readExisting } from './build-movie-from-issue.js';
 import { expireEntries } from './expire-watchlist.js';
 import { parseMovie } from './parse-movie.js';
-import { entryExpiry, normalizeDropOrigin, normalizeDropReason } from './watchlist-expiry.js';
+import { entryExpiry, entryState, normalizeDropOrigin, normalizeDropReason } from './watchlist-expiry.js';
 
 const listed = { added: '2026-01-01T00:00:00.000Z', release_date: '2020-01-01' };
 const DUE = '2026-03-02T00:00:00.000Z';
@@ -63,6 +63,29 @@ describe('entryExpiry in progress', () => {
     expect(entryExpiry(season(7.1))).toBeNull();
     expect(entryExpiry(season(0))).toBeNull();
     expect(entryExpiry(season(null))).toBe('2026-03-03T00:00:00.000Z');
+  });
+});
+
+describe('entryExpiry on a rated entry', () => {
+  const clocks = { ...listed, progress_at: '2026-02-01T00:00:00.000Z' };
+
+  it('never drops one, on either list', () => {
+    for (const watching of [true, false]) {
+      expect(entryExpiry({ ...clocks, watching, point: 7.2 })).toBeNull();
+      expect(entryExpiry({ ...clocks, watching, seasons: [{ season: 1, point: 7 }] })).toBeNull();
+      expect(entryExpiry({ ...clocks, watching, point: 0 })).not.toBeNull();
+    }
+  });
+});
+
+describe('entryState', () => {
+  it('follows the precedence of partitionMovies', () => {
+    const all = { dropped: true, watching: true, seen: true, published: true };
+    expect(entryState(all)).toBe('dropped');
+    expect(entryState({ ...all, dropped: false })).toBe('watching');
+    expect(entryState({ seen: true, published: true })).toBe('seen');
+    expect(entryState({ published: true })).toBe('watched');
+    expect(entryState({})).toBe('watchlist');
   });
 });
 
@@ -142,7 +165,7 @@ describe('expireEntries', () => {
     const write = (slug, at) =>
       fs.writeFileSync(
         path.join(dir, `${slug}.md`),
-        `---\ntitle: '${slug}'\npublished: false\nwatching: true\nprogress_at: '${at}'\nadded: '2025-01-01T00:00:00.000Z'\n---\n`,
+        `---\ntitle: '${slug}'\npublished: false\nwatching: true\nprogress_at: '${at}'\nseasons:\n  - season: 1\n    status: 'watching'\nadded: '2025-01-01T00:00:00.000Z'\n---\n`,
       );
     write('stalled', '2026-01-01T00:00:00.000Z');
     write('current', '2026-02-20T00:00:00.000Z');
@@ -151,6 +174,7 @@ describe('expireEntries', () => {
     const out = read(dir, 'stalled');
     expect(out).toContain("dropped: true\ndrop_reason: 'expired'");
     expect(out).toContain("dropped_from: 'watching'");
+    expect(out).toContain("status: 'dropped'");
     expect(out).not.toMatch(/^(watching|progress_at):/m);
   });
 
@@ -213,6 +237,19 @@ describe('mergeMovie and the watchlist clock', () => {
     expect(from({ ...gone, dropped_from: 'watching' })).toBe('watching');
     expect(from(gone)).toBe('');
     expect(mergeMovie({ ...gone, dropped_from: 'watching' }, file('Watched')).dropped_from).toBe('');
+  });
+
+  it('closes a season in progress when the entry is dropped by hand', () => {
+    const seasons = [{ season: 1, point: null, status: 'watching', watch_date: '' }];
+    const status = (list) => mergeMovie({ ...started, seasons }, file(list)).seasons[0].status;
+    expect(status('Dropped')).toBe('dropped');
+    expect(status('In Progress')).toBe('watching');
+  });
+
+  it('writes the clock fields where an expiry commit would conflict with them', () => {
+    const lines = formatFile({ ...started, snooze_until: '2026-08-01' }).split('\n');
+    const at = lines.indexOf('watching: true');
+    expect(lines.slice(at + 1, at + 3).map((l) => l.split(':')[0])).toEqual(['snooze_until', 'progress_at']);
   });
 
   it('starts the In Progress clock on entry and clears it on the way out', () => {
