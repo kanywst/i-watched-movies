@@ -110,6 +110,15 @@
     ]
   },
   {
+    "name": "Dungeons & Dragons",
+    "films": [
+      { "title": "Dungeons & Dragons", "year": 2000 },
+      { "title": "Dungeons & Dragons: Wrath of the Dragon God", "year": 2005 },
+      { "title": "Dungeons & Dragons: The Book of Vile Darkness", "year": 2012 },
+      { "title": "Dungeons & Dragons: Honor Among Thieves", "year": 2023 }
+    ]
+  },
+  {
     "name": "Enola Holmes",
     "films": [
       { "title": "Enola Holmes", "year": 2020 },
@@ -296,7 +305,8 @@
     "films": [
       { "title": "Kingsman: The Secret Service", "year": 2014 },
       { "title": "Kingsman: The Golden Circle", "year": 2017 },
-      { "title": "The King's Man", "year": 2021 }
+      { "title": "The King's Man", "year": 2021 },
+      { "title": "Argylle", "year": 2024 }
     ]
   },
   {
@@ -530,6 +540,14 @@
     ]
   },
   {
+    "name": "Street Fighter",
+    "films": [
+      { "title": "Street Fighter", "year": 1994 },
+      { "title": "Street Fighter: The Legend of Chun-Li", "year": 2009 },
+      { "title": "Street Fighter", "year": 2026 }
+    ]
+  },
+  {
     "name": "Taken",
     "films": [
       { "title": "Taken", "year": 2008 },
@@ -620,6 +638,18 @@
       { "title": "The Hunger Games: Mockingjay – Part 2", "year": 2015 },
       { "title": "The Hunger Games: The Ballad of Songbirds & Snakes", "year": 2023 },
       { "title": "The Hunger Games: Sunrise on the Reaping", "year": 2026 }
+    ]
+  },
+  {
+    "name": "The Invisible Man",
+    "films": [
+      { "title": "The Invisible Man", "year": 1933 },
+      { "title": "The Invisible Man Returns", "year": 1940 },
+      { "title": "The Invisible Woman", "year": 1940 },
+      { "title": "Invisible Agent", "year": 1942 },
+      { "title": "The Invisible Man's Revenge", "year": 1944 },
+      { "title": "Abbott and Costello Meet the Invisible Man", "year": 1951 },
+      { "title": "The Invisible Man", "year": 2020 }
     ]
   },
   {
