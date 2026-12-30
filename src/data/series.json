@@ -132,6 +132,15 @@
     ]
   },
   {
+    "name": "Fantastic Four",
+    "films": [
+      { "title": "Fantastic Four", "year": 2005 },
+      { "title": "Fantastic Four: Rise of the Silver Surfer", "year": 2007 },
+      { "title": "Fantastic Four", "year": 2015 },
+      { "title": "The Fantastic Four: First Steps", "year": 2025 }
+    ]
+  },
+  {
     "name": "Fast & Furious",
     "films": [
       { "title": "The Fast and the Furious", "year": 2001 },
