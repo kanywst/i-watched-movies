@@ -4,6 +4,8 @@ title_en: 'Montage'
 title_ja: '悪魔は誰だ'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:23:51.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Thriller'

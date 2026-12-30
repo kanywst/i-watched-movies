@@ -4,6 +4,8 @@ title_en: 'Inspector Koo'
 title_ja: '調査官ク・ギョンイ'
 published: false
 dropped: true
+dropped_at: '2026-09-23T14:11:37.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Mystery'

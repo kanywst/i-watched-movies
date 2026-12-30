@@ -3,6 +3,8 @@ title: 'Bullet Train'
 title_ja: 'ブレット・トレイン'
 published: false
 dropped: true
+dropped_at: '2026-11-08T15:08:26.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Comedy'

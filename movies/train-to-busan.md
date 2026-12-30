@@ -4,6 +4,8 @@ title_en: 'Train to Busan'
 title_ja: '新感染 ファイナル・エクスプレス'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:44:09.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Action'

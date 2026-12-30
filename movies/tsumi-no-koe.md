@@ -3,6 +3,8 @@ title: '罪の声'
 title_en: 'The Voice of Sin'
 published: false
 dropped: true
+dropped_at: '2026-09-12T12:07:09.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Crime'

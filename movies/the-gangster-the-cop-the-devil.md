@@ -4,6 +4,8 @@ title_en: 'The Gangster, the Cop, the Devil'
 title_ja: '悪人伝'
 published: false
 dropped: true
+dropped_at: '2026-11-15T16:42:53.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Action'

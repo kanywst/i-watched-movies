@@ -3,6 +3,8 @@ title: 'CURE キュア'
 title_en: 'Cure'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:41:43.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Horror'

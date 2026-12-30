@@ -3,6 +3,8 @@ title: 'Upgrade'
 title_ja: 'アップグレード'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:44:14.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Sci-fi'

@@ -3,6 +3,8 @@ title: '日本で一番悪い奴ら'
 title_en: 'Twisted Justice'
 published: false
 dropped: true
+dropped_at: '2026-09-12T12:05:55.000Z'
+dropped_from: 'watching'
 tags:
   - 'Crime'
 national: 'Japan'

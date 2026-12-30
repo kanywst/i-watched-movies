@@ -3,6 +3,8 @@ title: '災 劇場版'
 title_en: 'Sai: Disaster'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:01:13.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Mystery'

@@ -3,6 +3,8 @@ title: 'True Detective'
 title_ja: 'トゥルー・ディテクティブ'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:43:26.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Mystery'

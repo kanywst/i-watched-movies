@@ -14,6 +14,7 @@ streaming:
   - 'Netflix'
 checked: '2026-12'
 requested: true
+progress_at: '2026-12-06T13:17:42.000Z'
 cover_image: 'https://image.tmdb.org/t/p/original/5oR8AaB2av21qu6ZYD5kDA1pxrL.jpg'
 release_date: '2026-10-10'
 summary: 'Gyeongseong, 1932. A pickpocket who dreams of getting to America agrees to spy for an independence group for 100 days, posing as an interpreter inside the colonial government, where she gets tangled up with an elite interpreter who is the adopted son of a senior official. 16 episodes.'

@@ -3,6 +3,8 @@ title: '鍵泥棒のメソッド'
 title_en: 'Key of Life'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:39.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Comedy'
   - 'Crime'

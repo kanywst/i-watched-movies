@@ -4,6 +4,8 @@ title_en: 'The Devil''s Deal'
 title_ja: '対外秘'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:02:02.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

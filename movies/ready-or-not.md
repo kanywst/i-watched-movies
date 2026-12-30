@@ -3,6 +3,8 @@ title: 'Ready or Not'
 title_ja: 'レディ・オア・ノット'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:52.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Comedy'

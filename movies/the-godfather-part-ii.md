@@ -3,6 +3,8 @@ title: 'The Godfather Part II'
 title_ja: 'ゴッドファーザー PART II'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:01:28.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Drama'

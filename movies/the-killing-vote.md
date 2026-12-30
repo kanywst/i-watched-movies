@@ -4,6 +4,8 @@ title_en: 'The Killing Vote'
 title_ja: '国民死刑投票'
 published: false
 dropped: true
+dropped_at: '2026-11-03T15:08:50.000Z'
+dropped_from: 'watching'
 tags:
   - 'Crime'
   - 'Thriller'

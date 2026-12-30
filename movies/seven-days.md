@@ -4,6 +4,8 @@ title_en: 'Seven Days'
 title_ja: 'セブンデイズ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T15:57:08.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

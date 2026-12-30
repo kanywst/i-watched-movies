@@ -4,6 +4,8 @@ title_en: 'The Man from Nowhere'
 title_ja: 'アジョシ'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:44:21.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Thriller'

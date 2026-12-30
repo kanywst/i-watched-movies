@@ -6,6 +6,7 @@ published: false
 dropped: true
 drop_reason: 'expired'
 dropped_at: '2026-12-25T19:36:07.969Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Action'

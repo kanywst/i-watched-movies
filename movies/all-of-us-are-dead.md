@@ -4,6 +4,8 @@ title_en: 'All of Us Are Dead'
 title_ja: '今、私たちの学校は...'
 published: false
 dropped: true
+dropped_at: '2026-09-12T12:11:19.000Z'
+dropped_from: 'watching'
 tags:
   - 'Horror'
   - 'Thriller'

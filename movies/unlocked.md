@@ -4,6 +4,8 @@ title_en: 'Unlocked'
 title_ja: 'スマホを落としただけなのに'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:08:37.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Crime'

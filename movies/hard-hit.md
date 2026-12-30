@@ -4,6 +4,8 @@ title_en: 'Hard Hit'
 title_ja: 'ハード・ヒット 発信制限'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:02:23.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Action'

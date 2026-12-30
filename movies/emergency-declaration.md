@@ -4,6 +4,8 @@ title_en: 'Emergency Declaration'
 title_ja: '非常宣言'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:41:59.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Suspense'

@@ -4,6 +4,8 @@ title_en: 'Nameless Gangster'
 title_ja: '悪いやつら'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:00:58.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Drama'

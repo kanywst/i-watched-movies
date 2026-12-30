@@ -3,6 +3,8 @@ title: 'Uncut Gems'
 title_ja: 'アンカット・ダイヤモンド'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:01:38.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

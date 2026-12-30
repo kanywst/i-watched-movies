@@ -3,6 +3,8 @@ title: '神は見返りを求める'
 title_en: 'God Seeks in Return'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:42:18.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Black-Comedy'
   - 'Drama'

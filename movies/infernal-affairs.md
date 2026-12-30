@@ -4,6 +4,8 @@ title_en: 'Infernal Affairs'
 title_ja: 'インファナル・アフェア'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:26.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

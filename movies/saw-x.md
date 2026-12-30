@@ -3,6 +3,8 @@ title: 'Saw X'
 title_ja: 'ソウX'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:24:03.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Thriller'

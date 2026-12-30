@@ -4,6 +4,8 @@ title_en: 'The Merciless'
 title_ja: '名もなき野良犬の輪舞'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:25:15.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Action'

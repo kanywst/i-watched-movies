@@ -4,6 +4,8 @@ title_en: 'The Trip'
 title_ja: 'ザ・トリップ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:17:38.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Comedy'
   - 'Horror'

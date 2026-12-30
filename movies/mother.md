@@ -4,6 +4,8 @@ title_en: 'Mother'
 title_ja: '母なる証明'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:42:43.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Crime'

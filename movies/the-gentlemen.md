@@ -3,6 +3,8 @@ title: 'The Gentlemen'
 title_ja: 'ジェントルメン'
 published: false
 dropped: true
+dropped_at: '2026-11-03T15:09:03.000Z'
+dropped_from: 'watching'
 tags:
   - 'Crime'
   - 'Black-Comedy'

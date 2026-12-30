@@ -4,6 +4,8 @@ title_en: 'If Wishes Could Kill'
 title_ja: 'キリゴ'
 published: false
 dropped: true
+dropped_at: '2026-11-03T15:09:26.000Z'
+dropped_from: 'watching'
 tags:
   - 'Horror'
   - 'Mystery'

@@ -3,6 +3,8 @@ title: '渇き。'
 title_en: 'The World of Kanako'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:42:27.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

@@ -3,6 +3,8 @@ title: '地面師たち'
 title_en: 'Tokyo Swindlers'
 published: false
 dropped: true
+dropped_at: '2026-09-12T12:10:25.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

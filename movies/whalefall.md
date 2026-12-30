@@ -3,6 +3,8 @@ title: 'Whalefall'
 title_ja: 'クジラに落ちた男'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:44:40.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Survival'

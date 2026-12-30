@@ -3,6 +3,8 @@ title: 'Predestination'
 title_ja: 'プリデスティネーション'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:16:56.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Sci-fi'
   - 'Thriller'

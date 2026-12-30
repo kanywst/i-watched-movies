@@ -3,6 +3,8 @@ title: 'Sicario'
 title_ja: 'ボーダーライン'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:43:04.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

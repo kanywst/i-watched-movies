@@ -3,6 +3,8 @@ title: 'リバイアサン'
 title_en: 'Leviathan'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:34.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Sci-fi'
   - 'Thriller'

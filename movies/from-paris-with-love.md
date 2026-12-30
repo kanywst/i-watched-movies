@@ -3,6 +3,8 @@ title: 'From Paris with Love'
 title_ja: 'パリより愛をこめて'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:00:41.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Crime'

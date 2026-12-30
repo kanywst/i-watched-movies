@@ -3,6 +3,8 @@ title: 'Spy'
 title_ja: 'SPY／スパイ'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:43:06.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Comedy'

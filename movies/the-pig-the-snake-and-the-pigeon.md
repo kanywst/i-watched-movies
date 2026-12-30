@@ -4,6 +4,8 @@ title_en: 'The Pig, the Snake and the Pigeon'
 title_ja: '我、邪で邪を制す'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:43:46.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Action'

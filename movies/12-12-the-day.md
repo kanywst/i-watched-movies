@@ -4,6 +4,8 @@ title_en: '12.12: The Day'
 title_ja: 'ソウルの春'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:00:25.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Action'

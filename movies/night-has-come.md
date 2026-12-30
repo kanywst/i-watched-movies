@@ -4,6 +4,8 @@ title_en: 'Night Has Come'
 title_ja: '夜になりました～人狼ヲ探セ～'
 published: false
 dropped: true
+dropped_at: '2026-09-12T14:53:51.000Z'
+dropped_from: 'seen'
 tags:
   - 'Thriller'
   - 'Mystery'

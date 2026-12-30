@@ -4,6 +4,8 @@ title_en: 'Bloodhounds'
 title_ja: 'ブラッドハウンド'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:42:00.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Crime'

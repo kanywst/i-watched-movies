@@ -3,6 +3,8 @@ title: 'Heretic'
 title_ja: '異端者の家'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:00:48.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Thriller'

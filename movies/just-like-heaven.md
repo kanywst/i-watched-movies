@@ -5,6 +5,7 @@ published: false
 dropped: true
 drop_reason: 'cut'
 dropped_at: '2026-12-29T14:23:49.721Z'
+dropped_from: 'watchlist'
 tags:
   - 'Comedy'
   - 'Romance'

@@ -3,6 +3,8 @@ title: 'Incendies'
 title_ja: '灼熱の魂'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:42:08.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Drama'
   - 'Mystery'

@@ -3,6 +3,8 @@ title: 'Relay'
 title_ja: 'リレー : 声なき仲介者'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:18:06.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Mystery'

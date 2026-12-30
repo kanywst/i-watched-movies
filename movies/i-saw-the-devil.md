@@ -4,6 +4,8 @@ title_en: 'I Saw the Devil'
 title_ja: '悪魔を見た'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:24:42.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Crime'

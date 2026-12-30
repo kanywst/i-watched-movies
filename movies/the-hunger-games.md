@@ -3,6 +3,8 @@ title: 'The Hunger Games'
 title_ja: 'ハンガー・ゲーム'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:43:36.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Sci-fi'
   - 'Action'

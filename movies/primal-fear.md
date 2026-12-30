@@ -3,6 +3,8 @@ title: 'Primal Fear'
 title_ja: '真実の行方'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:27:41.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

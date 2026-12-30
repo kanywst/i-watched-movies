@@ -3,6 +3,8 @@ title: 'Abigail'
 title_ja: 'アビゲイル'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:23:09.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Comedy'

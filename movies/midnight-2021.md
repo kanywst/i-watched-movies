@@ -4,6 +4,8 @@ title_en: 'Midnight'
 title_ja: '殺人鬼から逃げる夜'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:42:35.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Horror'

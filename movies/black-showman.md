@@ -3,6 +3,8 @@ title: 'ブラック・ショーマン'
 title_en: 'Black Showman'
 published: false
 dropped: true
+dropped_at: '2026-11-21T15:57:16.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Crime'

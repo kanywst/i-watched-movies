@@ -3,6 +3,8 @@ title: 'Nightcrawler'
 title_ja: 'ナイトクローラー'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:01:10.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

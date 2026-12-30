@@ -3,6 +3,8 @@ title: 'Barbarian'
 title_ja: 'バーバリアン'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:41:38.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Mystery'

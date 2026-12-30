@@ -14,6 +14,7 @@ streaming:
   - 'Prime Video'
 checked: '2026-12'
 requested: true
+progress_at: '2026-12-17T19:31:36.000Z'
 cover_image: 'https://image.tmdb.org/t/p/original/okoCuLlbLBUwj4BBWYat3XErP75.jpg'
 release_date: '2012-10-06'
 seasons:
