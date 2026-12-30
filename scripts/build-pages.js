@@ -45,9 +45,24 @@ const DROPPED_STATE = {
   unavailable: 'Dropped, no longer streaming.',
 };
 
+// The list it left says more than a bare "Dropped" when no reason was recorded, and "cut" and
+// "expired" read differently for something that had been started.
+const DROPPED_FROM_PROGRESS = {
+  ...DROPPED_STATE,
+  expired: 'Expired in progress, never finished.',
+  cut: 'Dropped partway.',
+  '': 'Dropped partway.',
+};
+
+function droppedState(m) {
+  if (m.dropped_from === 'watching') return DROPPED_FROM_PROGRESS[m.drop_reason || ''];
+  if (m.drop_reason) return DROPPED_STATE[m.drop_reason];
+  return m.dropped_from === 'watchlist' ? 'Dropped from the watchlist.' : 'Dropped.';
+}
+
 /** Which list the entry sits in, mirroring partitionMovies' precedence. */
 function stateOf(m) {
-  if (m.dropped) return DROPPED_STATE[m.drop_reason] || 'Dropped.';
+  if (m.dropped) return droppedState(m);
   if (m.watching) return 'Watching now.';
   if (m.seen) return 'Seen, not rated.';
   // Requested is shown on the watchlist only, the same rule as the app's card and modal.

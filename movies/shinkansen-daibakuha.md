@@ -3,6 +3,8 @@ title: '新幹線大爆破'
 title_en: 'Bullet Train Explosion'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:01:20.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Suspense'

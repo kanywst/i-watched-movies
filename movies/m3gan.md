@@ -3,6 +3,8 @@ title: 'M3GAN'
 title_ja: 'M3GAN／ミーガン'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:47.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Sci-fi'

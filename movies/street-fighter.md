@@ -3,6 +3,8 @@ title: 'Street Fighter'
 title_ja: 'ストリートファイター／ザ・ムービー'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:43:27.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Fantasy'

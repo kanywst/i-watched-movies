@@ -4,6 +4,8 @@ title_en: 'The Handmaiden'
 title_ja: 'お嬢さん'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:25:06.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Mystery'

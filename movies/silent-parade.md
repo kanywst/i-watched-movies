@@ -3,6 +3,8 @@ title: '沈黙のパレード'
 title_en: 'Silent Parade'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:10:37.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Crime'

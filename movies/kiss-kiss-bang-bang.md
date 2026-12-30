@@ -3,6 +3,8 @@ title: 'Kiss Kiss Bang Bang'
 title_ja: 'キスキス,バンバン'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:24:50.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Comedy'
   - 'Crime'

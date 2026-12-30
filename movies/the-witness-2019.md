@@ -3,6 +3,8 @@ title: '見えない目撃者'
 title_en: 'The Witness'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:24:38.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

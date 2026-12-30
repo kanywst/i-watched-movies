@@ -3,6 +3,8 @@ title: 'Gone Girl'
 title_ja: 'ゴーン・ガール'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:14.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Mystery'

@@ -4,6 +4,8 @@ title_en: 'The Yellow Sea'
 title_ja: '哀しき獣'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:43:08.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

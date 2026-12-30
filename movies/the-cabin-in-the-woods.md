@@ -3,6 +3,8 @@ title: 'The Cabin in the Woods'
 title_ja: 'キャビン'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:43:30.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Mystery'

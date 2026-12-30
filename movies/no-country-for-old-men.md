@@ -3,6 +3,8 @@ title: 'No Country for Old Men'
 title_ja: 'ノーカントリー'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:42:45.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

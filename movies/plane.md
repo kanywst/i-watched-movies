@@ -3,6 +3,8 @@ title: 'Plane'
 title_ja: 'ロスト・フライト'
 published: false
 dropped: true
+dropped_at: '2026-11-15T16:41:16.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Thriller'

@@ -3,6 +3,8 @@ title: 'Black Bag'
 title_ja: 'ブラックバッグ'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:37.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Thriller'

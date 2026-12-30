@@ -4,6 +4,8 @@ title_en: 'The King'
 title_ja: 'ザ・キング'
 published: false
 dropped: true
+dropped_at: '2026-11-21T15:57:04.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Drama'

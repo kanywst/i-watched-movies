@@ -4,6 +4,8 @@ title_en: 'Miracle in Cell No. 7'
 title_ja: '7番房の奇跡'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:49.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Drama'
   - 'Comedy'

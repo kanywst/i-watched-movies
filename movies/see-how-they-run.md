@@ -3,6 +3,8 @@ title: 'See How They Run'
 title_ja: 'ウエスト・エンド殺人事件'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:59.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Crime'

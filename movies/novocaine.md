@@ -3,6 +3,8 @@ title: 'Novocaine'
 title_ja: 'Mr.ノボカイン'
 published: false
 dropped: true
+dropped_at: '2026-11-15T16:26:08.000Z'
+dropped_from: 'watching'
 tags:
   - 'Action'
   - 'Comedy'

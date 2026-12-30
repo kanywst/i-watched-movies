@@ -4,6 +4,8 @@ title_en: 'Dark Figure of Crime'
 title_ja: '暗数殺人'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:24:22.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

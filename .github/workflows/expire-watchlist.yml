@@ -1,8 +1,8 @@
-name: Expire watchlist
+name: Expire entries
 
-# Moves watchlist entries nobody got round to into Dropped, marked `expired`. The rule is in
-# scripts/watchlist-expiry.js. The card counts down for the last 20 days, so nothing goes
-# without warning.
+# Moves watchlist entries nobody got round to, and In Progress ones nobody went back to, into
+# Dropped, marked `expired`. The rule is in scripts/watchlist-expiry.js. The card counts down
+# first, so nothing goes without warning.
 on:
   schedule:
     # 04:17 JST, off the hour because GitHub delays the crowded slots.
@@ -48,7 +48,7 @@ jobs:
             node scripts/expire-watchlist.js --apply > "$RUNNER_TEMP/expired.tsv"
           fi
           {
-            echo '### Expired from the watchlist'
+            echo '### Expired'
             sed 's/^/- /' "$RUNNER_TEMP/expired.tsv"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$(git status --porcelain -- movies)" ]; then
@@ -72,8 +72,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add movies
           COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
-          git commit -m "chore(movies): expire $COUNT unwatched from the watchlist" \
-            -m "$(cut -f1 "$RUNNER_TEMP/expired.tsv")"
+          git commit -m "chore(movies): expire $COUNT stale entries" \
+            -m "$(cut -f1,3 "$RUNNER_TEMP/expired.tsv")"
           git pull --rebase origin main
           git push origin HEAD:main
 

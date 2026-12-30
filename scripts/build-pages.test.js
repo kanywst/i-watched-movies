@@ -49,6 +49,18 @@ describe('describeMovie', () => {
     expect(why('')).toBe('Dropped.');
   });
 
+  it('names the list a dropped entry left', () => {
+    const why = (dropped_from, drop_reason) =>
+      describeMovie(movie({ published: false, dropped: true, dropped_from, drop_reason, summary: '' }));
+    expect(why('watching', 'expired')).toBe('Expired in progress, never finished.');
+    expect(why('watching', '')).toBe('Dropped partway.');
+    expect(why('watching', 'cut')).toBe('Dropped partway.');
+    expect(why('watching', 'unavailable')).toBe('Dropped, no longer streaming.');
+    expect(why('watchlist', 'expired')).toBe('Expired from the watchlist, never watched.');
+    expect(why('watchlist', '')).toBe('Dropped from the watchlist.');
+    expect(why('seen', '')).toBe('Dropped.');
+  });
+
   it('leads with the score for a rated film', () => {
     expect(describeMovie(movie())).toBe('kanywst rated it 8.5/10. A summary.');
   });

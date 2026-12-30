@@ -4,6 +4,8 @@ title_en: 'Riders of Justice'
 title_ja: 'ライダーズ・オブ・ジャスティス'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:17:12.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Comedy'

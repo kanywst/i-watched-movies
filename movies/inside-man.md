@@ -3,6 +3,8 @@ title: 'Inside Man'
 title_ja: 'インサイド・マン'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:23:34.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

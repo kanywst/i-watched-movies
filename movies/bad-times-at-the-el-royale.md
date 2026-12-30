@@ -3,6 +3,8 @@ title: 'Bad Times at the El Royale'
 title_ja: 'ホテル・エルロワイヤル'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:00:28.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Thriller'

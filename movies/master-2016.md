@@ -4,6 +4,8 @@ title_en: 'Master'
 title_ja: 'MASTER／マスター'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:16:42.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Action'

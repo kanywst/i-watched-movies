@@ -3,6 +3,8 @@ title: 'The Beekeeper'
 title_ja: 'ビーキーパー'
 published: false
 dropped: true
+dropped_at: '2026-11-15T16:42:46.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Thriller'

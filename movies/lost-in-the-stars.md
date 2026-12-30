@@ -4,6 +4,8 @@ title_en: 'Lost in the Stars'
 title_ja: '妻消えて'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:23:43.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Crime'

@@ -3,6 +3,8 @@ title: 'Bring Her Back'
 title_ja: 'ブリング・ハー・バック'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:42:00.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
 national: 'Australia'

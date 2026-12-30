@@ -4,6 +4,8 @@ title_en: 'A Hard Day'
 title_ja: '最後まで行く'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:41:36.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

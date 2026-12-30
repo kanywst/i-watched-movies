@@ -3,6 +3,8 @@ title: 'Bodies Bodies Bodies'
 title_ja: 'BODIES BODIES BODIES／ボディーズ・ボディーズ・ボディーズ'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:24:18.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Comedy'

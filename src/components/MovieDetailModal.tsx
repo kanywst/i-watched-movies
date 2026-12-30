@@ -11,7 +11,7 @@ import { RATED_POINTS, SERIES_BY_ID } from '../collections';
 import { bandOf, countRatedBelow, type ScoreBand } from '../scoreBand';
 import { tmdbResize, tmdbSrcSet } from '../tmdbImage';
 import { alternateTitles } from '../titles';
-import { DROP_REASON_LABEL, daysToExpiry, expiryLabel } from '../expiry';
+import { DROP_ORIGIN_LABEL, DROP_REASON_LABEL, daysToExpiry, expiryLabel } from '../expiry';
 
 /**
  * The score numeral, by where it stands in the diary (src/scoreBand.ts). Only one film is
@@ -148,8 +148,8 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
   const series = SERIES_BY_ID.get(movie.id);
   const daysLeft = daysToExpiry(movie, new Date());
   const droppedOn = movie.dropped_at ? formatDate(movie.dropped_at) : null;
-  // The reason is the label and the date its value ("Expired December 25, 2026"). An entry
-  // dropped before either was recorded shows nothing.
+  // The reason is the label and the date its value ("Expired December 25, 2026"). The list it
+  // left goes beside it.
   const dropTerm = movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].detail : 'Dropped';
   const expiresLabel = movie.expires_at ? formatDate(movie.expires_at) : null;
 
@@ -328,6 +328,12 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({
                 <div className="flex items-baseline gap-1.5">
                   <dt>{dropTerm}</dt>
                   <dd className="tabular-nums text-stone-700 dark:text-stone-300">{droppedOn}</dd>
+                </div>
+              )}
+              {movie.dropped && movie.dropped_from && (
+                <div className="flex items-baseline gap-1.5">
+                  <dt>From</dt>
+                  <dd className="text-stone-700 dark:text-stone-300">{DROP_ORIGIN_LABEL[movie.dropped_from]}</dd>
                 </div>
               )}
             </dl>

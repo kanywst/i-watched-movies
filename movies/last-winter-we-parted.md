@@ -3,6 +3,8 @@ title: '去年の冬、きみと別れ'
 title_en: 'Last Winter, We Parted'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:10:29.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Suspense'

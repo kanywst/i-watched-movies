@@ -4,6 +4,8 @@ title_en: 'Teach You a Lesson'
 title_ja: '鉄槌教師'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:41:42.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Drama'

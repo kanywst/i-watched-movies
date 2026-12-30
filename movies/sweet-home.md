@@ -4,6 +4,8 @@ title_en: 'Sweet Home'
 title_ja: 'Sweet Home －俺と世界の絶望－'
 published: false
 dropped: true
+dropped_at: '2026-09-12T14:54:00.000Z'
+dropped_from: 'seen'
 tags:
   - 'Horror'
   - 'Thriller'

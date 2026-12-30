@@ -12,6 +12,7 @@ streaming:
   - 'Netflix'
 checked: '2026-12'
 requested: true
+progress_at: '2026-12-17T18:39:02.000Z'
 cover_image: 'https://image.tmdb.org/t/p/original/voxl654m7p36y8FLu8oQD7dfwwK.jpg'
 release_date: '2018-11-09'
 summary: 'Six standalone tales of the American frontier follow a singing gunslinger, a bank robber, a traveling showman, a lone gold prospector, a young woman on a wagon train to Oregon, and five strangers sharing a stagecoach. Joel and Ethan Coen move between black comedy and drama, and the stories are linked only by their Old West setting.'

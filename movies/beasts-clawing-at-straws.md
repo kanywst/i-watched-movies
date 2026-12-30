@@ -4,6 +4,8 @@ title_en: 'Beasts Clawing at Straws'
 title_ja: '藁にもすがる獣たち'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:41:40.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Mystery'

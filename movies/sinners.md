@@ -3,6 +3,8 @@ title: 'Sinners'
 title_ja: '罪人たち'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:17:34.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Thriller'

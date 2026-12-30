@@ -3,6 +3,8 @@ title: '10 Cloverfield Lane'
 title_ja: '10 クローバーフィールド・レーン'
 published: false
 dropped: true
+dropped_at: '2026-11-21T15:57:00.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Suspense'

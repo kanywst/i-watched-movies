@@ -8,7 +8,7 @@ import { isWatched, isWatchlist } from '../partition';
 import { RATED_POINTS } from '../collections';
 import { bandOf, type ScoreBand } from '../scoreBand';
 import { cardSeasonScore } from '../seasons';
-import { DROP_REASON_LABEL, daysToExpiry, expiryLabel } from '../expiry';
+import { daysToExpiry, dropBadge, expiryLabel } from '../expiry';
 import { tmdbResize, tmdbSrcSet } from '../tmdbImage';
 
 // The grid is 2 / 3 / 4 / 5 columns inside a max-w-7xl container, so a card is about
@@ -96,12 +96,11 @@ const MovieCardImpl: React.FC<MovieCardProps> = ({ movie, staggerIndex, rank, pi
   // there. The field itself outlives the watchlist (it is provenance), the mark does not.
   const requested = Boolean(movie.requested) && isWatchlist(movie);
   const daysLeft = daysToExpiry(movie, new Date());
-  // One slot for both ends of the clock: the countdown on the watchlist, then the reason on
-  // Dropped. An entry dropped before reasons were recorded has none and shows nothing.
+  // One slot for both ends of the clock: the countdown while it runs, then the reason on
+  // Dropped. An entry cut from the watchlist before reasons were recorded shows nothing.
   const expiringSoon = daysLeft !== null && daysLeft <= EXPIRY_URGENT_DAYS;
   const expired = Boolean(movie.dropped) && movie.drop_reason === 'expired';
-  const dropBadge = movie.dropped && movie.drop_reason ? DROP_REASON_LABEL[movie.drop_reason].badge : null;
-  const clockLabel = daysLeft !== null ? expiryLabel(daysLeft) : dropBadge;
+  const clockLabel = daysLeft !== null ? expiryLabel(daysLeft) : dropBadge(movie);
   const chip = hasScore ? SCORE_CHIP[bandOf(RATED_POINTS, movie.point)] : null;
   // The fallback for a series watched partway, which has no entry score at all. Only one
   // season reaches the card; see src/seasons.ts for which and why.

@@ -1,5 +1,5 @@
 import matter from 'gray-matter';
-import { isWatchlist, normalizeDropReason, watchlistExpiry } from './watchlist-expiry.js';
+import { entryExpiry, isWatchlist, normalizeDropOrigin, normalizeDropReason } from './watchlist-expiry.js';
 
 function normalizePoint(value) {
   if (value === undefined || value === null || value === '') return 0;
@@ -92,6 +92,7 @@ export function parseMovie(fileContent, id) {
     dropped: data.dropped ?? false,
     drop_reason: data.dropped ? normalizeDropReason(data.drop_reason) : '',
     dropped_at: data.dropped && data.dropped_at ? new Date(data.dropped_at).toISOString() : null,
+    dropped_from: data.dropped ? normalizeDropOrigin(data.dropped_from) : '',
     tags: data.tags || [],
     national: data.national || null,
     cover_image: data.cover_image || '',
@@ -114,9 +115,10 @@ export function parseMovie(fileContent, id) {
   };
   return {
     ...movie,
-    expires_at: watchlistExpiry({
+    expires_at: entryExpiry({
       ...movie,
       listed_at: data.listed_at,
+      progress_at: data.progress_at,
       snooze_until: data.snooze_until,
     }),
   };

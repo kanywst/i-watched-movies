@@ -3,6 +3,8 @@ title: 'ドールハウス'
 title_en: 'Dollhouse'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:23:24.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Mystery'

@@ -12,6 +12,7 @@ national: 'Korea'
 streaming:
   - 'Prime Video'
 checked: '2026-12'
+progress_at: '2026-12-17T19:24:52.000Z'
 cover_image: 'https://image.tmdb.org/t/p/original/lTo5AEHuZwTjrn9Sk5quioEP7FS.jpg'
 release_date: '2018-03-07'
 summary: 'The body of Seol-hee, a wealthy company chairwoman who has just died, disappears from the morgue, and a detective starts investigating.'

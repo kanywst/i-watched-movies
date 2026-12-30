@@ -3,6 +3,8 @@ title: 'Backrooms'
 title_ja: 'バックルームズ'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:41:33.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Mystery'

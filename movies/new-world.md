@@ -4,6 +4,8 @@ title_en: 'New World'
 title_ja: '新しき世界'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:24:57.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

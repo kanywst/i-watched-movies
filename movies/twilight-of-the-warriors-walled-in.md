@@ -4,6 +4,8 @@ title_en: 'Twilight of the Warriors: Walled In'
 title_ja: 'トワイライト・ウォリアーズ 決戦！九龍城砦'
 published: false
 dropped: true
+dropped_at: '2026-11-15T16:43:22.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Crime'

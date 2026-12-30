@@ -3,6 +3,8 @@ title: 'ある男'
 title_en: 'A Man'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:41:47.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Drama'

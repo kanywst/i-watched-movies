@@ -12,7 +12,7 @@ Open a new issue with the "Add a movie" template. A workflow writes `movies/<slu
 
 You can also add or edit a file in `movies/` and push to `main`. [docs/entries.md](docs/entries.md) has the frontmatter fields and how the issue form works.
 
-A film left on the watchlist for 60 days moves to Dropped by itself, unless `snooze_until` holds it.
+A film left on the watchlist for 60 days, or in progress for 30, moves to Dropped by itself, unless `snooze_until` holds it.
 
 ## Run it locally
 

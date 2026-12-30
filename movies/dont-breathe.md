@@ -3,6 +3,8 @@ title: 'Don''t Breathe'
 title_ja: 'ドント・ブリーズ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:16:39.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Thriller'

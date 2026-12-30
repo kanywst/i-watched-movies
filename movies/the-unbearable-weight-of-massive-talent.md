@@ -3,6 +3,8 @@ title: 'The Unbearable Weight of Massive Talent'
 title_ja: 'マッシブ・タレント'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:44:11.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Comedy'

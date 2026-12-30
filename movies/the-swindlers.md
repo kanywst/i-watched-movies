@@ -4,6 +4,8 @@ title_en: 'The Swindlers'
 title_ja: 'スウィンダラーズ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:02:00.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

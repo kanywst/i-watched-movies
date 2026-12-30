@@ -3,6 +3,8 @@ title: 'Fargo'
 title_ja: 'ファーゴ'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:00:39.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Black-Comedy'

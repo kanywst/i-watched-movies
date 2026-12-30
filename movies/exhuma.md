@@ -4,6 +4,8 @@ title_en: 'Exhuma'
 title_ja: '破墓／パミョ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:10:44.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Mystery'

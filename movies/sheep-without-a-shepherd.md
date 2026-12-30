@@ -4,6 +4,8 @@ title_en: 'Sheep Without a Shepherd'
 title_ja: '共謀家族'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:17:22.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Mystery'

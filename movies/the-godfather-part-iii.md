@@ -3,6 +3,8 @@ title: 'The Godfather Part III'
 title_ja: 'ゴッドファーザー PART III'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:43:05.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Drama'

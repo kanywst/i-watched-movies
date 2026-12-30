@@ -3,6 +3,8 @@ title: 'A Simple Favor'
 title_ja: 'シンプル・フェイバー'
 published: false
 dropped: true
+dropped_at: '2026-11-08T14:24:13.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Thriller'

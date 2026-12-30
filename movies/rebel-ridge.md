@@ -3,6 +3,8 @@ title: 'Rebel Ridge'
 title_ja: 'レベル・リッジ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:17:01.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Thriller'

@@ -3,6 +3,8 @@ title: '怪物'
 title_en: 'Monster'
 published: false
 dropped: true
+dropped_at: '2026-10-10T11:42:12.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Mystery'
   - 'Drama'

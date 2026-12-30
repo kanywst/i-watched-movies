@@ -3,6 +3,8 @@ title: 'The Rip'
 title_ja: 'Rip／リップ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:01:38.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

@@ -3,6 +3,8 @@ title: 'ヘルドッグス'
 title_en: 'Hell Dogs'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:10:22.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Action'

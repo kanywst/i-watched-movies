@@ -10,7 +10,7 @@ Node `>= 22.22.2` is needed because of jsdom; on Node 20 every test worker fails
 - `scripts/parse-movie.js`: frontmatter to `Movie` object (point coerced to number, dates to ISO)
 - `scripts/build-feeds.js`: RSS + JSON-LD builders (covered by tests)
 - `scripts/build-pages.js`: the per-entry pages (the link the modal's share button hands out, which unfurls as the film rather than the site) and the sitemap
-- `scripts/watchlist-expiry.js`, `scripts/expire-watchlist.js`: the watchlist expiry rule and the script that applies it
+- `scripts/watchlist-expiry.js`, `scripts/expire-watchlist.js`: the expiry rule for the watchlist and In Progress, and the script that applies it
 - `scripts/og-card.html`: source of `public/og.jpg`, the site-wide share card
 - `src/App.tsx`: view toggle, filter/sort/tag state mirrored to the URL
 - `src/components/MovieCard.tsx`, `MovieDetailModal.tsx`: the grid card and the detail view. Modal hand-off uses the View Transitions API
@@ -33,7 +33,7 @@ Tests cover pure logic only, one file per module (`src/*.test.ts`, `scripts/*.te
 - `claude-code-review.yml`: Claude reviews every non-bot PR. Advisory, never a merge gate. Authenticates with `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, so it runs on the subscription rather than on API credit) and no-ops while that secret is unset. The action refuses to run when the PR changes this workflow file, so a PR that edits it cannot test it
 - `pages.yml`: lints, tests, builds and deploys to GitHub Pages on every push to `main`. Also dispatched by `movie-from-issue.yml` after each merge, because a merge made with `GITHUB_TOKEN` starts no push run
 - `movie-from-issue.yml`: turns "Add a movie" issues into PRs and squash-merges them in the same job, then dispatches `pages.yml`. Mirrors progress into `status:*` labels
-- `expire-watchlist.yml`: moves stale watchlist entries to Dropped, daily
+- `expire-watchlist.yml`: moves stale watchlist and In Progress entries to Dropped, daily
 - `sync-labels.yml`: pushes `.github/labels.yml` to the repo's actual labels. Runs on changes to that file or via manual dispatch
 - `dependabot-auto-merge.yml`: auto-merges npm Dependabot PRs after CI. GitHub Actions PRs need manual merge (token can't grant `workflows` scope)
 - `scorecard.yml`: OpenSSF Scorecard, weekly

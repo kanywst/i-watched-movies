@@ -4,6 +4,8 @@ title_en: 'The Accountant 2'
 title_ja: 'ザ・コンサルタント2'
 published: false
 dropped: true
+dropped_at: '2026-12-17T18:24:15.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Action'
   - 'Thriller'

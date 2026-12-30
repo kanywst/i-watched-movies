@@ -3,6 +3,8 @@ title: 'Do Revenge'
 title_ja: 'リベンジ・スワップ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:11:03.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Comedy'
   - 'Thriller'

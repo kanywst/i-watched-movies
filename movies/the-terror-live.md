@@ -4,6 +4,8 @@ title_en: 'The Terror Live'
 title_ja: 'テロ、ライブ'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:08:33.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Crime'

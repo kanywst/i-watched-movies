@@ -3,6 +3,8 @@ title: 'The Silence of the Lambs'
 title_ja: '羊たちの沈黙'
 published: false
 dropped: true
+dropped_at: '2026-11-09T14:43:58.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Thriller'

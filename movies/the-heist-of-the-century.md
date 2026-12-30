@@ -4,6 +4,8 @@ title_en: 'The Heist of the Century'
 title_ja: 'ミリオンダラー・スティーラー 史上最大の作戦'
 published: false
 dropped: true
+dropped_at: '2026-11-21T20:17:26.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Crime'
   - 'Comedy'

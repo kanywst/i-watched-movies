@@ -31,8 +31,11 @@ summary_ja: 'あらすじ。'       # optional, shown under the JA switch
 impression: 'One-liner you want pulled out as a quote.'
 recommend_rank: 1            # optional, watchlist only: 1 = watch next
 requested: true              # optional, a film I asked for myself; marked on the card
-snooze_until: '2027-03-01'   # optional, watchlist only: holds off the 60-day expiry
+snooze_until: '2027-03-01'   # optional, watchlist or in progress: holds off the expiry
 drop_reason: 'quit'          # optional, dropped only: quit | cut | unavailable | expired
+dropped_at: '2026-12-25T19:36:07.969Z'   # stamped when it is dropped
+dropped_from: 'watchlist'    # stamped with it, the list it left: watchlist | watching | seen | watched
+progress_at: '2026-12-20T15:09:04.000Z'  # in progress only: when it was started, or a season last logged
 added: '2026-09-23T13:07:35.977Z'  # when the entry first landed; the issue form stamps it
 ---
 
@@ -70,6 +73,10 @@ The language switch is kept in `localStorage`, not the URL. `summary_ja` falls b
 
 A film that belongs to a series lists every film of it in the detail view, each with its own score, or "Not logged". The lists are in `src/data/series.json`. Entries are matched by title and year, so a sequel logged later joins its series by itself.
 
-## Watchlist expiry
+## Expiry
 
 `expire-watchlist.yml` runs daily and moves entries that sat unwatched for 60 days to Dropped, marked `expired`. The clock starts when the film was listed, or on its release date if that is later. The card counts down for the last 20 days. `snooze_until` holds an entry until the date given. The rule is in `scripts/watchlist-expiry.js`.
+
+In Progress works the same way with 30 days, counted from when the entry was started or a season was last logged (`progress_at`), and a countdown over the last 10. A series with a scored season never expires, since it was watched and rated: log it as Watched instead.
+
+A dropped entry records the list it left in `dropped_from`. The detail view shows it beside the reason and date.

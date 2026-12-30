@@ -3,6 +3,8 @@ title: 'Prisoners'
 title_ja: 'プリズナーズ'
 published: false
 dropped: true
+dropped_at: '2026-10-10T12:01:01.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Mystery'

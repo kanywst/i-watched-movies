@@ -3,6 +3,8 @@ title: 'Speak No Evil'
 title_ja: 'スピーク・ノー・イーブル 異常な家族'
 published: false
 dropped: true
+dropped_at: '2026-11-15T16:42:29.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Horror'
   - 'Thriller'

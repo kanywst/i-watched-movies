@@ -4,6 +4,8 @@ title_en: 'Hostage: Missing Celebrity'
 title_ja: '人質 韓国トップスター誘拐事件'
 published: false
 dropped: true
+dropped_at: '2026-11-15T16:40:22.000Z'
+dropped_from: 'watchlist'
 tags:
   - 'Thriller'
   - 'Crime'
