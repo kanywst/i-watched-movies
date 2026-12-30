@@ -56,6 +56,10 @@ const DROPPED_FROM_PROGRESS = {
 
 function droppedState(m) {
   if (m.dropped_from === 'watching') return DROPPED_FROM_PROGRESS[m.drop_reason || ''];
+  // Seen and Watched entries were never on the watchlist's clock, and were not unwatched.
+  if (['seen', 'watched'].includes(m.dropped_from) && ['expired', 'cut'].includes(m.drop_reason)) {
+    return 'Dropped.';
+  }
   if (m.drop_reason) return DROPPED_STATE[m.drop_reason];
   return m.dropped_from === 'watchlist' ? 'Dropped from the watchlist.' : 'Dropped.';
 }

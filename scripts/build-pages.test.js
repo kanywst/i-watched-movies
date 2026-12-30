@@ -59,6 +59,9 @@ describe('describeMovie', () => {
     expect(why('watchlist', 'expired')).toBe('Expired from the watchlist, never watched.');
     expect(why('watchlist', '')).toBe('Dropped from the watchlist.');
     expect(why('seen', '')).toBe('Dropped.');
+    expect(why('seen', 'cut')).toBe('Dropped.');
+    expect(why('watched', 'expired')).toBe('Dropped.');
+    expect(why('', 'cut')).toBe('Cut from the watchlist.');
   });
 
   it('leads with the score for a rated film', () => {

@@ -77,6 +77,8 @@ A film that belongs to a series lists every film of it in the detail view, each 
 
 `expire-watchlist.yml` runs daily and moves entries that sat unwatched for 60 days to Dropped, marked `expired`. The clock starts when the film was listed, or on its release date if that is later. The card counts down for the last 20 days. `snooze_until` holds an entry until the date given. The rule is in `scripts/watchlist-expiry.js`.
 
-In Progress works the same way with 30 days, counted from when the entry was started or a season was last logged (`progress_at`), and a countdown over the last 10. A series with a scored season never expires, since it was watched and rated: log it as Watched instead.
+In Progress works the same way with 30 days, counted from when the entry was started or a season was last logged (`progress_at`), and a countdown over the last 10. An entry added by hand needs that field to expire.
+
+An entry with a score, its own or a season's, never expires from either list, since it was watched and rated: log it as Watched instead.
 
 A dropped entry records the list it left in `dropped_from`. The detail view shows it beside the reason and date.

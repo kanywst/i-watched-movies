@@ -135,6 +135,11 @@ function mergeSeasons(existing, incoming) {
   return sortSeasons([...by.values()]);
 }
 
+// A season cannot still be on the go once the entry is dropped.
+export function closeSeasons(seasons) {
+  return seasons.map(s => (s.status === 'watching' ? { ...s, status: 'dropped' } : s));
+}
+
 function parsePoint(raw) {
   if (!raw) return null;
   const n = Number(raw);
@@ -346,6 +351,7 @@ export function mergeMovie(existing, incoming) {
   const filedUnderAlias =
     incoming.title !== existing.title &&
     [existing.title_en, existing.title_ja].filter(Boolean).includes(incoming.title);
+  const seasons = mergeSeasons(existing.seasons || [], incoming.seasons || []);
   return {
     title: filedUnderAlias ? existing.title : incoming.title,
     title_en: incoming.title_en || existing.title_en,
@@ -363,7 +369,7 @@ export function mergeMovie(existing, incoming) {
     release_date: incoming.release_date || existing.release_date,
     watch_date: incoming.watch_date || existing.watch_date,
     point: incoming.point !== null ? incoming.point : existing.point,
-    seasons: mergeSeasons(existing.seasons || [], incoming.seasons || []),
+    seasons: incoming.dropped ? closeSeasons(seasons) : seasons,
     streaming: incoming.streaming.length ? incoming.streaming : existing.streaming,
     checked: incoming.checked || existing.checked,
     recommend_rank: mergeRank(existing, incoming),
@@ -444,6 +450,11 @@ export function formatFile(movie) {
   if (movie.drop_reason) lines.push(`drop_reason: ${quote(movie.drop_reason)}`);
   if (movie.dropped_at) lines.push(`dropped_at: ${quote(movie.dropped_at)}`);
   if (movie.dropped_from) lines.push(`dropped_from: ${quote(movie.dropped_from)}`);
+  // Kept against the drop fields so that a snooze merged while the expiry job is running
+  // conflicts with its commit, instead of both applying and dropping a snoozed entry.
+  if (movie.snooze_until) lines.push(`snooze_until: ${quote(movie.snooze_until)}`);
+  if (movie.listed_at) lines.push(`listed_at: ${quote(movie.listed_at)}`);
+  if (movie.progress_at) lines.push(`progress_at: ${quote(movie.progress_at)}`);
   if (movie.tags.length) {
     lines.push('tags:');
     for (const t of movie.tags) lines.push(`  - ${quote(t)}`);
@@ -456,9 +467,6 @@ export function formatFile(movie) {
   if (movie.checked) lines.push(`checked: ${quote(movie.checked)}`);
   if (movie.recommend_rank) lines.push(`recommend_rank: ${movie.recommend_rank}`);
   if (movie.requested) lines.push('requested: true');
-  if (movie.snooze_until) lines.push(`snooze_until: ${quote(movie.snooze_until)}`);
-  if (movie.listed_at) lines.push(`listed_at: ${quote(movie.listed_at)}`);
-  if (movie.progress_at) lines.push(`progress_at: ${quote(movie.progress_at)}`);
   if (movie.cover_image) lines.push(`cover_image: ${quote(movie.cover_image)}`);
   if (movie.release_date) lines.push(`release_date: ${quote(movie.release_date)}`);
   if (movie.watch_date) lines.push(`watch_date: ${quote(movie.watch_date)}`);
