@@ -35,7 +35,7 @@ Tests cover pure logic only, one file per module (`src/*.test.ts`, `scripts/*.te
 - `movie-from-issue.yml`: turns "Add a movie" issues into PRs and squash-merges them in the same job, then dispatches `pages.yml`. Mirrors progress into `status:*` labels
 - `expire-watchlist.yml`: moves stale watchlist and In Progress entries to Dropped, daily
 - `sync-labels.yml`: pushes `.github/labels.yml` to the repo's actual labels. Runs on changes to that file or via manual dispatch
-- `dependabot-auto-merge.yml`: auto-merges npm Dependabot PRs after CI. GitHub Actions PRs need manual merge (token can't grant `workflows` scope)
+- `dependabot-auto-merge.yml`: auto-merges Dependabot PRs after CI
 - `scorecard.yml`: OpenSSF Scorecard, weekly
 
 ## Forking this for your own log
