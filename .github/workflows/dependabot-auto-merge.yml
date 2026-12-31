@@ -17,14 +17,11 @@ permissions:
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
-    # `github_actions` PRs are skipped on purpose: GITHUB_TOKEN cannot grant the
-    # `workflows` scope, so a PR touching .github/workflows/*.yml fails to merge.
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.actor.login == 'dependabot[bot]' &&
-      startsWith(github.event.workflow_run.head_branch, 'dependabot/') &&
-      !startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/')
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     steps:
       - name: Approve and merge
         env:
