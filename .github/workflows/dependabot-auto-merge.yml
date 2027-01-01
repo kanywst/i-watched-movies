@@ -43,5 +43,8 @@ jobs:
           fi
           gh pr review "$NUMBER" --approve
           gh pr merge "$NUMBER" --squash
+          # GitHub does not delete the branch after a merge made with GITHUB_TOKEN, and
+          # Dependabot does not always clean up either.
+          gh api --silent -X DELETE "repos/$GH_REPO/git/refs/heads/$HEAD_BRANCH" || echo "::warning::could not delete $HEAD_BRANCH"
           # A merge made with GITHUB_TOKEN starts no workflows, so start the deploy here.
           gh workflow run pages.yml --ref main
