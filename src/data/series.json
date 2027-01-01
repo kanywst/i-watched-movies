@@ -653,6 +653,14 @@
     ]
   },
   {
+    "name": "The Maze Runner",
+    "films": [
+      { "title": "The Maze Runner", "year": 2014 },
+      { "title": "Maze Runner: The Scorch Trials", "year": 2015 },
+      { "title": "Maze Runner: The Death Cure", "year": 2018 }
+    ]
+  },
+  {
     "name": "The Naked Gun",
     "films": [
       { "title": "The Naked Gun: From the Files of Police Squad!", "year": 1988 },
@@ -675,6 +683,15 @@
     "films": [
       { "title": "The Sting", "year": 1973 },
       { "title": "The Sting II", "year": 1983 }
+    ]
+  },
+  {
+    "name": "The Transporter",
+    "films": [
+      { "title": "The Transporter", "year": 2002 },
+      { "title": "Transporter 2", "year": 2005 },
+      { "title": "Transporter 3", "year": 2008 },
+      { "title": "The Transporter Refueled", "year": 2015 }
     ]
   },
   {
