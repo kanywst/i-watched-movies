@@ -2,9 +2,7 @@
 title: 'The Hunger Games'
 title_ja: 'ハンガー・ゲーム'
 published: false
-dropped: true
-dropped_at: '2026-11-09T14:43:36.000Z'
-dropped_from: 'watchlist'
+listed_at: '2027-01-01T15:10:13.937Z'
 tags:
   - 'Sci-fi'
   - 'Action'
@@ -13,7 +11,8 @@ national: 'USA'
 streaming:
   - 'U-NEXT'
   - 'Hulu'
-checked: '2026-11'
+checked: '2027-01'
+requested: true
 cover_image: 'https://image.tmdb.org/t/p/original/ikf5gOVCu3Z7jih78w0wjFxn15h.jpg'
 release_date: '2012-03-23'
 summary: 'A dictatorship makes twenty-four teenagers kill each other on television every year, and a girl volunteers to take her little sister''s place.'
