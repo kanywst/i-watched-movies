@@ -3,6 +3,7 @@ title: 'Durante la tormenta'
 title_en: 'Mirage'
 title_ja: '嵐の中で'
 published: false
+snooze_until: '2027-03-03'
 tags:
   - 'Mystery'
   - 'Thriller'
@@ -10,8 +11,9 @@ tags:
 national: 'Spain'
 streaming:
   - 'Netflix'
-checked: '2026-12'
+checked: '2027-01'
 recommend_rank: 39
+requested: true
 cover_image: 'https://image.tmdb.org/t/p/original/hmhYM1CNBhpWTYjUEZ4leQDmIYw.jpg'
 release_date: '2018-11-30'
 summary: 'During a 72 hour electrical storm in 1989, a boy filming at home witnesses something in the house next door. Twenty five years later, a mother living in his old house finds she can reach him through an old TV and video camera.'
