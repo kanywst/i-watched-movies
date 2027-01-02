@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="An owl in red 3D glasses holding a bucket of popcorn" width="150" align="right">
+
 # i-watched-movies
 
 My personal log of movies I've watched. Each entry is a markdown file in `movies/`. The site reads them at build time and is deployed to GitHub Pages.
